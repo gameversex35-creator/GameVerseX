@@ -1,0 +1,83 @@
+/* Scoped styles for GameVerseX standalone Download page (/download) only. */
+
+.gvx-dl-guide-left {
+  transform: translateX(calc(-50% - 36rem));
+}
+
+.gvx-dl-guide-right {
+  transform: translateX(calc(-50% + 36rem));
+}
+
+.gvx-dl-ambient-fallback {
+  background:
+    radial-gradient(900px circle at 50% -10%, rgba(11, 37, 81, 0.58), transparent 65%),
+    radial-gradient(650px circle at 80% 90%, rgba(24, 160, 251, 0.14), transparent 60%),
+    radial-gradient(700px circle at 15% 80%, rgba(164, 244, 253, 0.08), transparent 60%),
+    #0d0f12;
+}
+
+.gvx-dl-liquid-glass {
+  background: rgba(10, 12, 16, 0.48);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 24px 64px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.gvx-dl-liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box exclude,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.gvx-dl-glow {
+  background: radial-gradient(
+    600px circle at 50% 0%,
+    rgba(255, 255, 255, 0.15),
+    transparent 70%
+  );
+}
+
+.gvx-dl-rise {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gvx-dl-rise.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gvx-dl-rise {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
