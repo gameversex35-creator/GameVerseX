@@ -7,6 +7,7 @@ import { UserModel } from '../models/index.js';
 import {
   registerAuthTokenVerifier,
   type AuthenticatedUser,
+  type VerifiedFirebaseIdentity,
 } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errorHandler.js';
 import {
@@ -192,33 +193,45 @@ export async function verifyFirebaseIdToken(
     return null;
   }
 
+  let decoded: Awaited<ReturnType<typeof adminAuth.verifyIdToken>>;
   try {
-    const decoded = await adminAuth.verifyIdToken(token, true);
-    if (!decoded?.uid) {
-      return null;
-    }
-
-    // Use collection.findOne so strictQuery does not strip firebaseUid before Phase 2B updates User.model.ts
-    const user = (await UserModel.collection.findOne(
-      { firebaseUid: decoded.uid },
-      { projection: { _id: 1, username: 1, role: 1 } }
-    )) as { _id: unknown; username?: string; role?: string } | null;
-
-    if (!user?._id) {
-      return null;
-    }
-
-    return {
-      id: String(user._id),
-      username: user.username ? String(user.username) : undefined,
-      role: user.role ? String(user.role) : undefined,
-      firebaseUid: decoded.uid,
-      email: decoded.email,
-      emailVerified: Boolean(decoded.email_verified),
-    };
+    decoded = await adminAuth.verifyIdToken(token, true);
   } catch {
+    // Invalid, expired, revoked Firebase token OR a legacy JWT token
     return null;
   }
+
+  if (!decoded?.uid) {
+    return null;
+  }
+
+  // Valid Firebase ID token whose email is not verified must be rejected with 403
+  // and must NEVER fall through to legacy JWT verification.
+  if (decoded.email_verified !== true) {
+    throw new HttpError(
+      403,
+      'Please verify your email address before accessing protected resources.',
+      'EMAIL_VERIFICATION_REQUIRED'
+    );
+  }
+
+  // Use Mongoose model now that firebaseUid is declared on User.model.ts
+  const user = await UserModel.findOne({ firebaseUid: decoded.uid })
+    .select('_id username role')
+    .lean();
+
+  if (!user?._id) {
+    return null;
+  }
+
+  return {
+    id: String(user._id),
+    username: user.username ? String(user.username) : undefined,
+    role: user.role ? String(user.role) : undefined,
+    firebaseUid: decoded.uid,
+    email: decoded.email,
+    emailVerified: true,
+  };
 }
 
 /**
@@ -616,6 +629,245 @@ export async function getCurrentUserProfile(userId: string) {
     throw new HttpError(404, 'User not found.');
   }
   return formatSafeUser(user as Record<string, unknown>);
+}
+
+function buildSafeBaseUsername(
+  requested: unknown,
+  fallbackEmail: string,
+  fallbackUid: string
+): string {
+  const raw =
+    typeof requested === 'string' && requested.trim()
+      ? requested.trim().toLowerCase()
+      : fallbackEmail.split('@')[0] || `player_${fallbackUid.slice(0, 8)}`;
+
+  const cleaned = raw
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[_-]+|[_-]+$/g, '');
+
+  if (cleaned.length >= 3) {
+    return cleaned.slice(0, 26);
+  }
+  return `player_${fallbackUid.slice(0, 8).toLowerCase().replace(/[^a-z0-9]/g, 'x')}`;
+}
+
+async function generateUniqueUsername(
+  requested: unknown,
+  email: string,
+  uid: string
+): Promise<string> {
+  const base = buildSafeBaseUsername(requested, email, uid);
+  const directCandidate = base.slice(0, 32);
+  if (USERNAME_REGEX.test(directCandidate)) {
+    const exists = await UserModel.findOne({ username: directCandidate })
+      .select('_id')
+      .lean();
+    if (!exists) return directCandidate;
+  }
+
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    const suffix = crypto.randomBytes(3).toString('hex').slice(0, 5);
+    const candidate = `${base.slice(0, 26)}_${suffix}`;
+    const exists = await UserModel.findOne({ username: candidate })
+      .select('_id')
+      .lean();
+    if (!exists) return candidate;
+  }
+
+  throw new HttpError(
+    409,
+    'Unable to assign a unique username automatically. Please choose a different username.'
+  );
+}
+
+/**
+ * Synchronizes a verified Firebase ID token identity with its MongoDB User profile.
+ * - Never trusts client-supplied `role`, `firebaseUid`, or `email`.
+ * - Preserves existing MongoDB `_id`, `username`, `passwordHash`, and `role` (including `admin`).
+ * - Forces all newly created self-registered users to `role: 'user'`.
+ */
+export async function syncFirebaseUserProfile(
+  identity: VerifiedFirebaseIdentity,
+  input: {
+    username?: unknown;
+    displayName?: unknown;
+  } = {}
+): Promise<{ user: SafeUserProfile; created: boolean; linked: boolean }> {
+  if (!identity?.uid) {
+    throw new HttpError(401, 'Verified Firebase identity is required.');
+  }
+
+  // Enforce verified email BEFORE Scenario A lookup and ALL profile read/link/create paths.
+  if (identity.emailVerified !== true) {
+    throw new HttpError(
+      403,
+      'Please verify your email address before synchronizing your GameVerseX profile.',
+      'EMAIL_VERIFICATION_REQUIRED'
+    );
+  }
+
+  // Scenario A: Firebase UID is already linked to a MongoDB profile
+  const byUid = await UserModel.findOne({ firebaseUid: identity.uid }).lean();
+  if (byUid) {
+    if (!byUid.isEmailVerified) {
+      const updated = await UserModel.findByIdAndUpdate(
+        byUid._id,
+        { $set: { isEmailVerified: true } },
+        { returnDocument: 'after' }
+      ).lean();
+      if (updated) {
+        return {
+          user: formatSafeUser(updated as Record<string, unknown>),
+          created: false,
+          linked: false,
+        };
+      }
+    }
+    return {
+      user: formatSafeUser(byUid as Record<string, unknown>),
+      created: false,
+      linked: false,
+    };
+  }
+
+  const normalizedEmail = sanitizePlainText(identity.email).toLowerCase();
+  if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail)) {
+    throw new HttpError(
+      400,
+      'A valid email address on your Firebase account is required.'
+    );
+  }
+
+  // Scenario B: Existing MongoDB account with matching verified email
+  const matchingUsers = await UserModel.find({ email: normalizedEmail })
+    .select('_id username displayName email firebaseUid isEmailVerified profileImage bio role createdAt updatedAt')
+    .limit(2)
+    .lean();
+
+  if (matchingUsers.length > 1) {
+    throw new HttpError(
+      409,
+      'Account conflict detected. Please contact support to resolve duplicate records.'
+    );
+  }
+
+  if (matchingUsers.length === 1) {
+    const existing = matchingUsers[0];
+    if (existing.firebaseUid && existing.firebaseUid !== identity.uid) {
+      throw new HttpError(
+        409,
+        'This email address is already linked to a different sign-in account.'
+      );
+    }
+
+    // Conditional atomic update prevents concurrent link races
+    const linked = await UserModel.findOneAndUpdate(
+      {
+        _id: existing._id,
+        $or: [
+          { firebaseUid: { $exists: false } },
+          { firebaseUid: null },
+          { firebaseUid: '' },
+        ],
+      },
+      {
+        $set: {
+          firebaseUid: identity.uid,
+          isEmailVerified: true,
+        },
+      },
+      { returnDocument: 'after' }
+    ).lean();
+
+    if (linked) {
+      return {
+        user: formatSafeUser(linked as Record<string, unknown>),
+        created: false,
+        linked: true,
+      };
+    }
+
+    // Re-read in case a concurrent identical sync just succeeded
+    const retryByUid = await UserModel.findOne({ firebaseUid: identity.uid }).lean();
+    if (retryByUid) {
+      return {
+        user: formatSafeUser(retryByUid as Record<string, unknown>),
+        created: false,
+        linked: true,
+      };
+    }
+
+    throw new HttpError(
+      409,
+      'Unable to link this account due to a conflicting sign-in state.'
+    );
+  }
+
+  // Scenario C: Brand-new Firebase user -> create MongoDB profile forced to role='user'
+  const requestedDisplay = sanitizePlainText(input.displayName || identity.name);
+  const uniqueUsername = await generateUniqueUsername(
+    input.username,
+    normalizedEmail,
+    identity.uid
+  );
+  const displayName = (requestedDisplay || uniqueUsername).slice(0, 64);
+  const safeProfileImage =
+    identity.picture &&
+    (identity.picture.startsWith('https://') ||
+      identity.picture.startsWith('http://'))
+      ? identity.picture
+      : '';
+
+  // Store an unknowable random bcrypt hash to satisfy required passwordHash without enabling legacy password login
+  const unusablePasswordHash = await bcrypt.hash(
+    crypto.randomBytes(32).toString('hex'),
+    BCRYPT_SALT_ROUNDS
+  );
+
+  try {
+    const created = await UserModel.create({
+      username: uniqueUsername,
+      displayName,
+      email: normalizedEmail,
+      firebaseUid: identity.uid,
+      passwordHash: unusablePasswordHash,
+      tokenVersion: 0,
+      isEmailVerified: true,
+      profileImage: safeProfileImage,
+      bio: '',
+      role: 'user',
+    });
+
+    return {
+      user: formatSafeUser(created.toObject() as Record<string, unknown>),
+      created: true,
+      linked: false,
+    };
+  } catch (err) {
+    if (
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      (err as { code?: number }).code === 11000
+    ) {
+      // Handle concurrent double-sync cleanly by re-reading by verified firebaseUid
+      const retryByUid = await UserModel.findOne({ firebaseUid: identity.uid }).lean();
+      if (retryByUid) {
+        return {
+          user: formatSafeUser(retryByUid as Record<string, unknown>),
+          created: false,
+          linked: false,
+        };
+      }
+      throw new HttpError(
+        409,
+        'An account conflict occurred during profile synchronization. Please try again.'
+      );
+    }
+    throw err;
+  }
 }
 
 export async function updateCurrentUserProfile(

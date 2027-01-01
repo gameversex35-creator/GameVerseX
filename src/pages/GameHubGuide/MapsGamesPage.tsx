@@ -80,7 +80,7 @@ export const MapsGamesPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#18a0fb] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#35b2ff]"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-black shadow-xs transition hover:bg-[#e5e5e5]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Upload Map Guide</span>
@@ -99,7 +99,7 @@ export const MapsGamesPage: React.FC = () => {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search games with published map guides..."
             aria-label="Search games with published map guides"
-            className="w-full rounded-lg border border-white/10 bg-[#171a20] py-2 pl-9 pr-4 text-xs sm:text-[13px] text-gray-100 placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+            className="w-full rounded-lg border border-white/10 bg-[#171a20] py-2 pl-9 pr-4 text-xs sm:text-[13px] text-gray-100 placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
           />
         </div>
 
@@ -141,7 +141,7 @@ export const MapsGamesPage: React.FC = () => {
         {/* Empty State */}
         {!loading && !error && games.length === 0 && (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/8 bg-[#171a20] p-10 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#18a0fb]/15 text-[#38bdf8]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/12 text-white">
               <MapIcon className="h-6 w-6" />
             </div>
             <h2 className="mt-3 text-sm font-semibold text-white">
@@ -157,7 +157,7 @@ export const MapsGamesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setUploadOpen(true)}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Upload Map Guide</span>
@@ -173,15 +173,15 @@ export const MapsGamesPage: React.FC = () => {
                 <Link
                   key={game._id}
                   to={`/guides/maps/game/${encodeURIComponent(game.slug)}`}
-                  className="group overflow-hidden rounded-xl border border-white/8 bg-[#171a20] transition hover:border-[#18a0fb]/60 hover:bg-[#1c2028]"
+                  className="group overflow-hidden rounded-xl border border-white/8 bg-[#171a20] transition hover:border-white/45 hover:bg-[#1c2028]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#101216]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050507]">
                     <img
                       src={resolveMediaUrl(game.coverImage)}
                       alt={game.name}
                       className="block h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-2 right-2 rounded-full bg-black/75 px-2.5 py-0.5 text-[11px] font-semibold text-[#38bdf8] ring-1 ring-white/15 backdrop-blur-xs">
+                    <span className="absolute top-2 right-2 rounded-full bg-black/75 px-2.5 py-0.5 text-[11px] font-semibold text-white ring-1 ring-white/15 backdrop-blur-xs">
                       {game.guideCount}{' '}
                       {game.guideCount === 1 ? 'Map Guide' : 'Map Guides'}
                     </span>

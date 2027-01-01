@@ -192,7 +192,7 @@ export const TipGuideDetailPage: React.FC = () => {
           {isAuthor && guide && (
             <Link
               to={`/guides/tips/edit/${guide._id}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#18a0fb]/40 bg-[#18a0fb]/15 px-3.5 py-2 text-xs font-semibold text-[#5dc1ff] transition hover:bg-[#18a0fb]/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/28 bg-white/12 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/16"
             >
               <Edit3 className="h-3.5 w-3.5" />
               <span>Edit Guide</span>
@@ -202,8 +202,8 @@ export const TipGuideDetailPage: React.FC = () => {
 
         {loading && (
           <div className="flex flex-col gap-4">
-            <div className="h-64 animate-pulse rounded-2xl border border-white/10 bg-[#161920]" />
-            <div className="h-36 animate-pulse rounded-2xl border border-white/10 bg-[#161920]" />
+            <div className="h-64 animate-pulse rounded-2xl border border-white/10 bg-[#0a0a0a]" />
+            <div className="h-36 animate-pulse rounded-2xl border border-white/10 bg-[#0a0a0a]" />
           </div>
         )}
 
@@ -227,7 +227,7 @@ export const TipGuideDetailPage: React.FC = () => {
         {!loading && !error && guide && (
           <>
             {/* Header & Cover */}
-            <header className="overflow-hidden rounded-2xl border border-white/10 bg-[#161920]">
+            <header className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a]">
               {coverImage && (
                 <div className="max-h-96 w-full overflow-hidden border-b border-white/10 bg-[#0d1015]">
                   <img
@@ -240,7 +240,7 @@ export const TipGuideDetailPage: React.FC = () => {
 
               <div className="flex flex-col gap-4 p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#18a0fb]/15 px-2.5 py-1 text-[11px] font-semibold text-[#5dc1ff]">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/12 px-2.5 py-1 text-[11px] font-semibold text-white">
                     <Lightbulb className="h-3.5 w-3.5" />
                     <span>{gameObj?.name ?? 'Tips & Tricks'}</span>
                   </span>
@@ -251,7 +251,7 @@ export const TipGuideDetailPage: React.FC = () => {
                       onClick={handleToggleLike}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                         liked
-                          ? 'border-[#18a0fb]/60 bg-[#18a0fb]/20 text-white'
+                          ? 'border-white/45 bg-white/12 text-white'
                           : 'border-white/10 bg-[#111318] text-gray-300 hover:border-white/25'
                       }`}
                     >
@@ -341,7 +341,7 @@ export const TipGuideDetailPage: React.FC = () => {
             {tips.length > 0 && (
               <nav
                 aria-label="Tips table of contents"
-                className="rounded-2xl border border-white/10 bg-[#161920] p-5"
+                className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-5"
               >
                 <h2 className="text-xs font-bold uppercase tracking-wider text-gray-400">
                   Table of Contents ({tips.length} Tips)
@@ -351,7 +351,7 @@ export const TipGuideDetailPage: React.FC = () => {
                     <a
                       key={tip._id ?? idx}
                       href={`#tip-item-${idx}`}
-                      className="rounded-lg border border-white/10 bg-[#111318] px-3 py-1.5 text-xs font-medium text-gray-200 transition hover:border-[#18a0fb]/50 hover:text-white"
+                      className="rounded-lg border border-white/10 bg-[#111318] px-3 py-1.5 text-xs font-medium text-gray-200 transition hover:border-white/45 hover:text-white"
                     >
                       {idx + 1}. {tip.title}
                     </a>
@@ -367,11 +367,11 @@ export const TipGuideDetailPage: React.FC = () => {
                   <article
                     key={tip._id ?? idx}
                     id={`tip-item-${idx}`}
-                    className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6"
+                    className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#5dc1ff]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-white">
                           Tip #{idx + 1}
                         </span>
                         <h2 className="mt-0.5 text-lg font-bold text-white">
@@ -441,9 +441,9 @@ export const TipGuideDetailPage: React.FC = () => {
             )}
 
             {/* Comments */}
-            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6">
+            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-                <MessageSquare className="h-4 w-4 text-[#18a0fb]" />
+                <MessageSquare className="h-4 w-4 text-white" />
                 <span>Comments ({guide.commentsCount})</span>
               </h2>
 
@@ -457,7 +457,7 @@ export const TipGuideDetailPage: React.FC = () => {
                       ? 'Share your thoughts or additional tips...'
                       : 'Sign in to leave a comment...'
                   }
-                  className="w-full rounded-xl border border-white/10 bg-[#111318] p-3 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-[#111318] p-3 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
                 {commentError && (
                   <p className="text-xs text-red-400">{commentError}</p>
@@ -466,7 +466,7 @@ export const TipGuideDetailPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={commentSubmitting}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:opacity-50"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>

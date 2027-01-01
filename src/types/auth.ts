@@ -1,3 +1,5 @@
+export type AuthMode = 'firebase' | 'legacy' | 'none';
+
 export interface AuthUser {
   _id: string;
   username: string;

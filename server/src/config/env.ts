@@ -74,4 +74,5 @@ export const env = {
   firebaseClientEmail: (process.env.FIREBASE_CLIENT_EMAIL ?? '').trim(),
   firebasePrivateKey: process.env.FIREBASE_PRIVATE_KEY ?? '',
   rawgApiKey: (process.env.RAWG_API_KEY ?? '').trim(),
+  uploadsDir: (process.env.UPLOADS_DIR ?? '').trim(),
 } as const;

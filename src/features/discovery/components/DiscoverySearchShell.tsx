@@ -82,11 +82,11 @@ export function DiscoverySearchShell({
   };
 
   return (
-    <div className="rounded-xl border border-[#222634] bg-[#11131A] p-5 sm:p-6">
+    <div className="rounded-xl border border-white/12 bg-[#0a0a0a] p-5 sm:p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-2 text-sm font-medium text-[#F1F5F9]">
+        <div className="flex items-center gap-2 text-sm font-medium text-white">
           <SlidersHorizontal
-            className="h-4 w-4 text-[#60A5FA]"
+            className="h-4 w-4 text-white"
             aria-hidden="true"
           />
           <span>Search &amp; filters</span>
@@ -99,7 +99,7 @@ export function DiscoverySearchShell({
               setDraftQuery('');
               onReset();
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A8BC] whitespace-nowrap shrink-0 gv-transition hover:text-[#F1F5F9] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#b8b8b8] whitespace-nowrap shrink-0 gv-transition hover:text-white cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset filters</span>
@@ -113,7 +113,7 @@ export function DiscoverySearchShell({
       >
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E768E]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#767676]"
             aria-hidden="true"
           />
           <input
@@ -123,13 +123,13 @@ export function DiscoverySearchShell({
             onChange={(event) => setDraftQuery(event.target.value)}
             placeholder="Search by game title, developer, or keyword..."
             aria-label="Search games"
-            className="h-11 w-full rounded-lg border border-[#222634] bg-[#090A0F] pr-4 pl-10 text-sm text-[#F1F5F9] placeholder-[#6E768E] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-11 w-full rounded-lg border border-white/12 bg-black pr-4 pl-10 text-sm text-white placeholder-[#6E768E] gv-transition focus:border-white/55 focus:outline-none"
           />
         </div>
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex h-11 items-center justify-center rounded-lg bg-[#3B82F6] px-5 text-sm font-medium text-white whitespace-nowrap shrink-0 gv-transition hover:bg-[#2563EB] disabled:opacity-60 cursor-pointer"
+          className="inline-flex h-11 items-center justify-center rounded-lg bg-white px-5 text-sm font-medium text-black whitespace-nowrap shrink-0 gv-transition hover:bg-[#e5e5e5] disabled:opacity-60 cursor-pointer"
         >
           Search
         </button>
@@ -137,11 +137,11 @@ export function DiscoverySearchShell({
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#8B93A9]">Genre</span>
+          <span className="text-xs text-[#9a9a9a]">Genre</span>
           <select
             value={genre}
             onChange={(event) => onUpdate({ genre: event.target.value })}
-            className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white gv-transition focus:border-white/55 focus:outline-none"
           >
             {DISCOVERY_GENRE_OPTIONS.map((option) => (
               <option key={option.slug} value={option.slug}>
@@ -152,11 +152,11 @@ export function DiscoverySearchShell({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#8B93A9]">Platform</span>
+          <span className="text-xs text-[#9a9a9a]">Platform</span>
           <select
             value={platform}
             onChange={(event) => onUpdate({ platform: event.target.value })}
-            className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white gv-transition focus:border-white/55 focus:outline-none"
           >
             {DISCOVERY_PLATFORM_OPTIONS.map((option) => (
               <option key={option.slug} value={option.slug}>
@@ -167,13 +167,13 @@ export function DiscoverySearchShell({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#8B93A9]">Release window</span>
+          <span className="text-xs text-[#9a9a9a]">Release window</span>
           <select
             value={releaseWindow}
             onChange={(event) =>
               onUpdate({ releaseWindow: event.target.value })
             }
-            className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white gv-transition focus:border-white/55 focus:outline-none"
           >
             {DISCOVERY_RELEASE_OPTIONS.map((option) => (
               <option key={option.slug} value={option.slug}>
@@ -184,12 +184,12 @@ export function DiscoverySearchShell({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#8B93A9]">RAWG user rating</span>
+          <span className="text-xs text-[#9a9a9a]">RAWG user rating</span>
           <select
             value={minRating}
             onChange={(event) => onUpdate({ minRating: event.target.value })}
             aria-label="Minimum RAWG user rating out of 5"
-            className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white gv-transition focus:border-white/55 focus:outline-none"
           >
             {DISCOVERY_RATING_OPTIONS.map((option) => (
               <option key={option.slug} value={option.slug}>
@@ -200,14 +200,14 @@ export function DiscoverySearchShell({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#8B93A9]">Metacritic score</span>
+          <span className="text-xs text-[#9a9a9a]">Metacritic score</span>
           <select
             value={metacriticMin}
             onChange={(event) =>
               onUpdate({ metacriticMin: event.target.value })
             }
             aria-label="Minimum Metacritic score out of 100"
-            className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white gv-transition focus:border-white/55 focus:outline-none"
           >
             {DISCOVERY_METACRITIC_OPTIONS.map((option) => (
               <option key={option.slug} value={option.slug}>
@@ -218,13 +218,13 @@ export function DiscoverySearchShell({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#8B93A9]">Sort order</span>
+          <span className="text-xs text-[#9a9a9a]">Sort order</span>
           <select
             value={sort}
             onChange={(event) =>
               onUpdate({ sort: event.target.value as DiscoverySortOption })
             }
-            className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] gv-transition focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white gv-transition focus:border-white/55 focus:outline-none"
           >
             {DISCOVERY_SORT_OPTIONS.map((option) => (
               <option key={option.slug} value={option.slug}>

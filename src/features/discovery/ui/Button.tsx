@@ -5,21 +5,19 @@ type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap shrink-0 gv-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+  'whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary:
-    'bg-[#3B82F6] text-white hover:bg-[#2563EB] active:translate-y-px',
-  secondary:
-    'bg-[#161923] text-[#F1F5F9] border border-[#2A3042] hover:border-[#3E465F] hover:bg-[#1C202D]',
+  primary: 'gvx-btn gvx-btn-solid',
+  secondary: 'gvx-btn gvx-btn-ghost',
   ghost:
-    'text-[#A1A8BC] hover:text-[#F1F5F9] hover:bg-[#161923]',
+    'inline-flex items-center justify-center gap-2 rounded-lg font-medium text-[#b8b8b8] transition hover:bg-white/8 hover:text-white',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-3.5 py-2 text-xs min-h-[36px]',
-  md: 'px-5 py-2.5 text-sm min-h-[42px]',
-  lg: 'px-6 py-3 text-sm min-h-[46px]',
+  sm: 'h-9 px-3.5 text-xs',
+  md: 'h-[42px] px-5 text-sm',
+  lg: 'h-[46px] px-6 text-sm',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

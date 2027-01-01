@@ -203,7 +203,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
               <button
                 type="button"
                 onClick={() => void loadDetail()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#35b2ff]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-black hover:bg-[#e5e5e5]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Retry</span>
@@ -236,7 +236,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
               )}
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f12]">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src={resolveMediaUrl(guide.image)}
                 alt={guide.title}
@@ -248,7 +248,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div>
                   {gameObj && (
-                    <span className="inline-block rounded-full bg-[#18a0fb]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#38bdf8]">
+                    <span className="inline-block rounded-full bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                       {gameObj.name}
                     </span>
                   )}
@@ -275,7 +275,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
                     onClick={() => void handleToggleLike()}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                       liked
-                        ? 'border-[#18a0fb] bg-[#18a0fb]/20 text-[#38bdf8]'
+                        ? 'border-white/55 bg-white/12 text-white'
                         : 'border-white/15 bg-[#1e222a] text-gray-200 hover:border-white/30'
                     }`}
                   >
@@ -291,7 +291,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
                     onClick={() => void handleToggleBookmark()}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                       bookmarked
-                        ? 'border-[#18a0fb] bg-[#18a0fb]/20 text-[#38bdf8]'
+                        ? 'border-white/55 bg-white/12 text-white'
                         : 'border-white/15 bg-[#1e222a] text-gray-200 hover:border-white/30'
                     }`}
                   >
@@ -311,7 +311,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
                     <Link
                       to="/signin"
                       state={{ from: location }}
-                      className="shrink-0 rounded-md bg-[#18a0fb] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#35b2ff]"
+                      className="shrink-0 rounded-md bg-white px-3 py-1 text-[11px] font-semibold text-black hover:bg-[#e5e5e5]"
                     >
                       Sign In
                     </Link>
@@ -355,7 +355,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
               className="rounded-2xl border border-white/8 bg-[#171a20] p-4 sm:p-5"
             >
               <div className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-[#38bdf8]" />
+                <MessageSquare className="h-4 w-4 text-white" />
                 <h2
                   id="guide-comments-heading"
                   className="text-sm sm:text-base font-bold text-white"
@@ -375,7 +375,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
                   <Link
                     to="/signin"
                     state={{ from: location }}
-                    className="rounded-md bg-[#18a0fb] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#35b2ff]"
+                    className="rounded-md bg-white px-3 py-1 text-[11px] font-semibold text-black hover:bg-[#e5e5e5]"
                   >
                     Sign In
                   </Link>
@@ -388,7 +388,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
                     onChange={(e) => setCommentText(e.target.value)}
                     maxLength={2000}
                     placeholder="Share feedback or your own setup tips..."
-                    className="w-full rounded-xl border border-white/12 bg-[#101216] p-3 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                    className="w-full rounded-xl border border-white/12 bg-[#050507] p-3 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                   />
                   <div className="mt-2 flex items-center justify-between">
                     <span className="text-[11px] text-gray-500">
@@ -397,7 +397,7 @@ export const GuideDetailView: React.FC<{ meta: GuideCategoryMeta }> = ({
                     <button
                       type="submit"
                       disabled={postingComment}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#35b2ff] disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:opacity-60"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>

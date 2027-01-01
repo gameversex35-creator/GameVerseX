@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import apiRouter from './routes/index.js';
 import { createDiscoveryRouter } from './routes/discoveryProxy.js';
+import { createNewsHubRouter } from './routes/newsHubProxy.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { requireDatabaseReady } from './middleware/requireDb.js';
@@ -41,6 +42,9 @@ export function createApp() {
 
   // Stateless RAWG API proxy mounted before requireDatabaseReady so it does not depend on MongoDB
   app.use('/api/v1/discovery', createDiscoveryRouter());
+
+  // Stateless News Hub proxy (fixed RSS allowlist + curated Steam News API) mounted before requireDatabaseReady
+  app.use('/api/v1/news', createNewsHubRouter());
 
   app.use('/api', requireDatabaseReady, apiRouter);
 

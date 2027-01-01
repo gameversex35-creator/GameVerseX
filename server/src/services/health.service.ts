@@ -21,7 +21,6 @@ export function getHealthSnapshot() {
       expectedName: WEBSITE_DB_NAME,
       state: db.state,
       isConnected: db.isConnected,
-      host: db.host,
     },
     collections: registeredModels,
     timestamp: new Date().toISOString(),

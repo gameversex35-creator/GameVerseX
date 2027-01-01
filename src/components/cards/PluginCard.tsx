@@ -36,12 +36,12 @@ export const PluginCard: React.FC<PluginCardProps> = ({ plugin }) => {
   return (
     <Link
       to={`/plugins/${encodeURIComponent(plugin.slug)}`}
-      className="group flex flex-col justify-between rounded-xl border border-white/8 bg-[#191d24] p-4 transition hover:border-[#18a0fb]/60 hover:bg-[#1e232c]"
+      className="gvx-card group flex flex-col justify-between p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
     >
       <div>
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#111318]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/14 bg-[#050507]">
               {plugin.icon && !iconError ? (
                 <img
                   src={resolveMediaUrl(plugin.icon)}
@@ -50,49 +50,52 @@ export const PluginCard: React.FC<PluginCardProps> = ({ plugin }) => {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <Puzzle className="h-5 w-5 text-[#38bdf8]" aria-hidden="true" />
+                <Puzzle className="h-5 w-5 text-[#d8d8d8]" aria-hidden="true" />
               )}
             </div>
             <div className="min-w-0">
-              <h3 className="truncate text-[13px] sm:text-sm font-bold text-white transition group-hover:text-[#5dc1ff]">
+              <h3 className="truncate text-[13px] font-medium tracking-[-0.02em] text-white sm:text-sm">
                 {plugin.name}
               </h3>
-              <p className="truncate text-[11px] text-gray-400">
-                By {developerObj?.displayName || developerObj?.username || 'Developer'}
+              <p className="truncate text-[11px] text-[#9a9a9a]">
+                By{' '}
+                {developerObj?.displayName ||
+                  developerObj?.username ||
+                  'Developer'}
               </p>
-              <p className="truncate text-[10px] text-gray-500">
+              <p className="truncate text-[10px] text-[#767676]">
                 v{plugin.version}
               </p>
             </div>
           </div>
 
           {categoryObj && (
-            <span className="shrink-0 rounded-md border border-white/10 bg-white/6 px-2 py-0.5 text-[10px] font-semibold text-gray-200">
+            <span className="gvx-chip shrink-0 px-2 py-0.5">
               {categoryObj.name}
             </span>
           )}
         </div>
 
-        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-gray-400">
+        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#9a9a9a]">
           {summary}
         </p>
       </div>
 
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-2.5 text-[11px] text-gray-400">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-3 text-[11px] text-[#9a9a9a]">
         <div className="flex items-center gap-3">
           {hasReviews ? (
-            <span className="inline-flex items-center gap-1 font-medium text-amber-300">
+            <span className="inline-flex items-center gap-1 font-medium text-white">
               <Star
-                className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                className="h-3.5 w-3.5 fill-white text-white"
                 aria-hidden="true"
               />
               <span>{plugin.averageRating.toFixed(1)}</span>
             </span>
           ) : (
-            <span className="text-[11px] text-gray-500">No ratings yet</span>
+            <span className="text-[11px] text-[#767676]">No ratings yet</span>
           )}
 
-          <span className="inline-flex items-center gap-1 text-gray-400">
+          <span className="inline-flex items-center gap-1 text-[#9a9a9a]">
             <MessageSquare className="h-3 w-3" aria-hidden="true" />
             <span>
               {plugin.reviewsCount}{' '}
@@ -101,14 +104,14 @@ export const PluginCard: React.FC<PluginCardProps> = ({ plugin }) => {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {hasDownloads && (
-            <span className="inline-flex items-center gap-1 text-gray-300">
-              <Download className="h-3 w-3 text-[#38bdf8]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[#d8d8d8]">
+              <Download className="h-3 w-3 text-[#9a9a9a]" aria-hidden="true" />
               <span>{plugin.downloadsCount}</span>
             </span>
           )}
-          <span className="text-[11px] font-semibold text-[#38bdf8] group-hover:underline">
+          <span className="font-medium text-white group-hover:underline underline-offset-4">
             View
           </span>
         </div>

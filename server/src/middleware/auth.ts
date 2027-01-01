@@ -1,4 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
+import { getFirebaseAdminAuth } from '../config/firebaseAdmin.js';
+import { HttpError } from './errorHandler.js';
 
 export interface AuthenticatedUser {
   id: string;
@@ -9,6 +11,14 @@ export interface AuthenticatedUser {
   emailVerified?: boolean;
 }
 
+export interface VerifiedFirebaseIdentity {
+  uid: string;
+  email?: string;
+  emailVerified: boolean;
+  name?: string;
+  picture?: string;
+}
+
 export type AuthTokenVerifier = (
   token: string
 ) => Promise<AuthenticatedUser | null>;
@@ -17,6 +27,7 @@ declare global {
   namespace Express {
     interface Request {
       authUser?: AuthenticatedUser;
+      firebaseIdentity?: VerifiedFirebaseIdentity;
     }
   }
 }
@@ -124,7 +135,16 @@ export async function requireAuth(
 
     req.authUser = verifiedUser;
     next();
-  } catch {
+  } catch (err) {
+    if (err instanceof HttpError && err.statusCode === 403) {
+      res.status(403).json({
+        ok: false,
+        code: err.code || 'EMAIL_VERIFICATION_REQUIRED',
+        error: err.message,
+      });
+      return;
+    }
+
     res.status(401).json({
       ok: false,
       code: 'AUTH_VERIFICATION_FAILED',
@@ -162,3 +182,62 @@ export function requireRole(...allowedRoles: string[]) {
 }
 
 export const requireAdmin = requireRole('admin');
+
+/**
+ * Strictly Firebase-only identity verification middleware (e.g. for POST /api/auth/sync).
+ * - NEVER accepts legacy JWT tokens.
+ * - Verifies revocation status (`checkRevoked = true`).
+ * - Does NOT require a pre-existing MongoDB user document.
+ */
+export async function requireFirebaseIdentity(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  const adminAuth = getFirebaseAdminAuth();
+  if (!adminAuth) {
+    res.status(503).json({
+      ok: false,
+      code: 'FIREBASE_NOT_CONFIGURED',
+      error: 'Firebase authentication is not configured on the server.',
+    });
+    return;
+  }
+
+  const token = extractBearerToken(req);
+  if (!token) {
+    res.status(401).json({
+      ok: false,
+      code: 'UNAUTHORIZED',
+      error: 'A valid Firebase ID token is required.',
+    });
+    return;
+  }
+
+  try {
+    const decoded = await adminAuth.verifyIdToken(token, true);
+    if (!decoded?.uid) {
+      res.status(401).json({
+        ok: false,
+        code: 'INVALID_FIREBASE_TOKEN',
+        error: 'Invalid Firebase ID token.',
+      });
+      return;
+    }
+
+    req.firebaseIdentity = {
+      uid: decoded.uid,
+      email: typeof decoded.email === 'string' ? decoded.email.trim().toLowerCase() : undefined,
+      emailVerified: decoded.email_verified === true,
+      name: typeof decoded.name === 'string' ? decoded.name.trim() : undefined,
+      picture: typeof decoded.picture === 'string' ? decoded.picture.trim() : undefined,
+    };
+    next();
+  } catch {
+    res.status(401).json({
+      ok: false,
+      code: 'INVALID_FIREBASE_TOKEN',
+      error: 'Invalid, expired, or revoked Firebase ID token.',
+    });
+  }
+}

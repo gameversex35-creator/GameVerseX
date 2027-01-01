@@ -3,25 +3,30 @@ import { Link } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-white/8 bg-[#0d0f12] px-4 py-4 text-xs text-gray-500 lg:px-6">
-      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-gray-300">GameVerseX</span>
-          <span>·</span>
-          <span>Unified Gaming Platform Foundation</span>
+    <footer className="relative z-10 border-t border-white/12 bg-black px-5 py-6 text-xs text-[#9a9a9a] sm:px-8 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-2.5">
+          <span className="font-semibold tracking-tight text-white">
+            GameVerse<span className="font-normal text-[#9a9a9a]">X</span>
+          </span>
+          <span className="text-white/25">·</span>
+          <span>Unified Gaming Platform</span>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link to="/discovery" className="hover:text-gray-300 transition">
-            Game Discovery
+        <div className="flex flex-wrap items-center gap-5">
+          <Link to="/discovery" className="transition hover:text-white">
+            Discovery
           </Link>
-          <Link to="/guides" className="hover:text-gray-300 transition">
-            Game Guide Hub
+          <Link to="/guides" className="transition hover:text-white">
+            Guides
           </Link>
-          <Link to="/marketplace" className="hover:text-gray-300 transition">
-            Marketplace
+          <Link to="/plugins" className="transition hover:text-white">
+            Plugins
           </Link>
-          <Link to="/plugins" className="hover:text-gray-300 transition">
-            Plugin Store
+          <Link to="/news-hub" className="transition hover:text-white">
+            News Hub
+          </Link>
+          <Link to="/download" className="transition hover:text-white">
+            Download
           </Link>
         </div>
       </div>

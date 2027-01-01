@@ -278,7 +278,7 @@ export const PluginDetailPage: React.FC = () => {
           {isOwner && plugin && (
             <Link
               to={`/plugins/edit/${encodeURIComponent(plugin._id)}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#18a0fb]/40 bg-[#18a0fb]/15 px-3.5 py-2 text-xs font-semibold text-[#5dc1ff] transition hover:bg-[#18a0fb]/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/28 bg-white/12 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/16"
             >
               <Edit3 className="h-3.5 w-3.5" />
               <span>Edit Plugin</span>
@@ -288,8 +288,8 @@ export const PluginDetailPage: React.FC = () => {
 
         {loading && (
           <div className="space-y-4">
-            <div className="h-56 animate-pulse rounded-2xl border border-white/10 bg-[#161920]" />
-            <div className="h-40 animate-pulse rounded-2xl border border-white/10 bg-[#161920]" />
+            <div className="h-56 animate-pulse rounded-2xl border border-white/10 bg-[#0a0a0a]" />
+            <div className="h-40 animate-pulse rounded-2xl border border-white/10 bg-[#0a0a0a]" />
           </div>
         )}
 
@@ -321,7 +321,7 @@ export const PluginDetailPage: React.FC = () => {
         {!loading && !error && plugin && (
           <>
             {/* Hero Header */}
-            <header className="overflow-hidden rounded-2xl border border-white/10 bg-[#161920]">
+            <header className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a]">
               {plugin.coverImage && (
                 <div className="max-h-72 w-full overflow-hidden border-b border-white/10 bg-[#0d1015]">
                   <img
@@ -335,7 +335,7 @@ export const PluginDetailPage: React.FC = () => {
               <div className="flex flex-col gap-5 p-5 sm:p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/12 bg-[#101216]">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/12 bg-[#050507]">
                       {plugin.icon && !iconError ? (
                         <img
                           src={resolveMediaUrl(plugin.icon)}
@@ -344,7 +344,7 @@ export const PluginDetailPage: React.FC = () => {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <Puzzle className="h-8 w-8 text-[#38bdf8]" />
+                        <Puzzle className="h-8 w-8 text-white" />
                       )}
                     </div>
 
@@ -354,7 +354,7 @@ export const PluginDetailPage: React.FC = () => {
                           {plugin.name}
                         </h1>
                         {categoryObj && (
-                          <span className="rounded-md border border-[#18a0fb]/30 bg-[#18a0fb]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#5dc1ff]">
+                          <span className="rounded-md border border-white/28 bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                             {categoryObj.name}
                           </span>
                         )}
@@ -371,7 +371,7 @@ export const PluginDetailPage: React.FC = () => {
                           Version {plugin.version}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Download className="h-3.5 w-3.5 text-[#38bdf8]" />
+                          <Download className="h-3.5 w-3.5 text-white" />
                           {plugin.downloadsCount}{' '}
                           {plugin.downloadsCount === 1
                             ? 'download'
@@ -402,7 +402,7 @@ export const PluginDetailPage: React.FC = () => {
                       type="button"
                       disabled={downloading || !plugin.downloadUrl}
                       onClick={() => void handleDownload()}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#18a0fb] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-[#35b2ff] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-black shadow-xs transition hover:bg-[#e5e5e5] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {downloading ? (
                         <>
@@ -476,7 +476,7 @@ export const PluginDetailPage: React.FC = () => {
             </header>
 
             {/* Full Description */}
-            <section className="rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6">
+            <section className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6">
               <h2 className="text-sm sm:text-base font-bold text-white">
                 About This Plugin
               </h2>
@@ -487,9 +487,9 @@ export const PluginDetailPage: React.FC = () => {
 
             {/* System Requirements */}
             {plugin.systemRequirements && (
-              <section className="rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6">
+              <section className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6">
                 <h2 className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
-                  <Cpu className="h-4 w-4 text-[#18a0fb]" />
+                  <Cpu className="h-4 w-4 text-white" />
                   <span>System Requirements</span>
                 </h2>
                 <p className="mt-3 whitespace-pre-line text-xs sm:text-sm leading-relaxed text-gray-300">
@@ -500,7 +500,7 @@ export const PluginDetailPage: React.FC = () => {
 
             {/* Screenshots Gallery */}
             {plugin.screenshots && plugin.screenshots.length > 0 && (
-              <section className="rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6">
+              <section className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6">
                 <h2 className="mb-3 text-sm sm:text-base font-bold text-white">
                   Screenshots ({plugin.screenshots.length})
                 </h2>
@@ -514,11 +514,11 @@ export const PluginDetailPage: React.FC = () => {
             {/* Ratings & Reviews */}
             <section
               id="reviews"
-              className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6"
+              className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
-                  <MessageSquare className="h-4 w-4 text-[#18a0fb]" />
+                  <MessageSquare className="h-4 w-4 text-white" />
                   <span>Ratings & Reviews ({plugin.reviewsCount})</span>
                 </h2>
 
@@ -554,13 +554,13 @@ export const PluginDetailPage: React.FC = () => {
                   <Link
                     to="/signin"
                     state={{ from: location }}
-                    className="font-semibold text-[#38bdf8] hover:underline"
+                    className="font-semibold text-white hover:underline"
                   >
                     Sign in to leave a review
                   </Link>
                 </div>
               ) : viewerReview && !editingReview ? (
-                <div className="rounded-xl border border-[#18a0fb]/30 bg-[#18a0fb]/8 p-4">
+                <div className="rounded-xl border border-white/28 bg-white/8 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-white">
@@ -577,7 +577,7 @@ export const PluginDetailPage: React.FC = () => {
                           setComment(viewerReview.comment ?? '');
                           setEditingReview(true);
                         }}
-                        className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-[#161920] px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:bg-white/10"
+                        className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-[#0a0a0a] px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:bg-white/10"
                       >
                         <Edit3 className="h-3 w-3" />
                         Edit
@@ -631,7 +631,7 @@ export const PluginDetailPage: React.FC = () => {
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Share how this plugin performed in your setup..."
                       disabled={reviewSubmitting}
-                      className="w-full rounded-lg border border-white/10 bg-[#161920] p-3 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] p-3 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                     />
                   </div>
 
@@ -648,7 +648,7 @@ export const PluginDetailPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={reviewSubmitting}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:opacity-50"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>

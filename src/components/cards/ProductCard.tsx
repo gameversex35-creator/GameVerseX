@@ -9,7 +9,7 @@ interface ProductCardProps {
 }
 
 const RARITY_STYLES: Record<NonNullable<MarketplaceProduct['rarityColor']>, string> = {
-  cyan: 'bg-[#18a0fb]/90 text-white',
+  cyan: 'bg-white/16 text-white',
   purple: 'bg-purple-600/90 text-white',
   amber: 'bg-amber-500/90 text-slate-950',
   slate: 'bg-slate-700/90 text-white',
@@ -74,7 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           type="button"
           className={`mt-2.5 w-full whitespace-nowrap rounded-md px-1.5 py-1.5 text-[10.5px] font-semibold transition ${
             product.featuredAction
-              ? 'bg-[#18a0fb] text-white hover:bg-[#35b2ff]'
+              ? 'bg-white text-black hover:bg-[#e5e5e5]'
               : 'border border-white/15 bg-[#222730] text-gray-200 hover:border-white/25 hover:bg-[#2a303b]'
           }`}
         >

@@ -78,18 +78,18 @@ export function DiscoveryCollectionPage() {
   return (
     <AppShell>
     <div className="gv-enter">
-      <section className="border-b border-[#222634] py-8 sm:py-10">
+      <section className="border-b border-white/12 py-8 sm:py-10">
         <Container>
-          <p className="mb-2 text-xs font-medium tracking-[0.06em] text-[#60A5FA]">
+          <p className="mb-2 text-xs font-medium tracking-[0.06em] text-white">
             Game Discovery · Library
           </p>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-[#F1F5F9] sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             My game collection
           </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#A1A8BC]">
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#b8b8b8]">
             Manage your saved games, favourites, recently viewed history, and browsing preferences.
           </p>
-          <p className="mt-3 text-xs text-[#6E768E]">
+          <p className="mt-3 text-xs text-[#767676]">
             Saved locally in this browser.
           </p>
         </Container>
@@ -104,7 +104,7 @@ export function DiscoveryCollectionPage() {
             <div
               role="tablist"
               aria-label="Collection sections"
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#222634] bg-[#11131A] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/12 bg-[#0a0a0a] p-1"
             >
               <button
                 type="button"
@@ -113,8 +113,8 @@ export function DiscoveryCollectionPage() {
                 onClick={() => setActiveTab('collection')}
                 className={`rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap gv-transition cursor-pointer ${
                   activeTab === 'collection'
-                    ? 'bg-[#1D2433] text-[#F1F5F9]'
-                    : 'text-[#8B93A9] hover:text-[#F1F5F9]'
+                    ? 'bg-[#111318] text-white'
+                    : 'text-[#9a9a9a] hover:text-white'
                 }`}
               >
                 Collection ({collection.length})
@@ -126,8 +126,8 @@ export function DiscoveryCollectionPage() {
                 onClick={() => setActiveTab('favourites')}
                 className={`rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap gv-transition cursor-pointer ${
                   activeTab === 'favourites'
-                    ? 'bg-[#1D2433] text-[#F1F5F9]'
-                    : 'text-[#8B93A9] hover:text-[#F1F5F9]'
+                    ? 'bg-[#111318] text-white'
+                    : 'text-[#9a9a9a] hover:text-white'
                 }`}
               >
                 Favourites ({favourites.length})
@@ -139,8 +139,8 @@ export function DiscoveryCollectionPage() {
                 onClick={() => setActiveTab('recent')}
                 className={`rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap gv-transition cursor-pointer ${
                   activeTab === 'recent'
-                    ? 'bg-[#1D2433] text-[#F1F5F9]'
-                    : 'text-[#8B93A9] hover:text-[#F1F5F9]'
+                    ? 'bg-[#111318] text-white'
+                    : 'text-[#9a9a9a] hover:text-white'
                 }`}
               >
                 Recently viewed ({recentlyViewed.length})
@@ -148,7 +148,7 @@ export function DiscoveryCollectionPage() {
             </div>
 
             {activeTab === 'collection' && collection.length > 0 ? (
-              <label className="flex items-center gap-2 text-xs text-[#8B93A9]">
+              <label className="flex items-center gap-2 text-xs text-[#9a9a9a]">
                 <span>Status</span>
                 <select
                   value={statusFilter}
@@ -157,7 +157,7 @@ export function DiscoveryCollectionPage() {
                       event.target.value as 'all' | CollectionStatus,
                     )
                   }
-                  className="h-9 rounded-lg border border-[#222634] bg-[#11131A] px-3 text-xs text-[#F1F5F9] focus:border-[#3B82F6] focus:outline-none"
+                  className="h-9 rounded-lg border border-white/12 bg-[#0a0a0a] px-3 text-xs text-white focus:border-white/55 focus:outline-none"
                 >
                   <option value="all">All statuses</option>
                   <option value="want_to_play">Want to play</option>
@@ -169,7 +169,7 @@ export function DiscoveryCollectionPage() {
               <button
                 type="button"
                 onClick={clearRecentlyViewed}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#222634] bg-[#11131A] px-3 text-xs font-medium text-[#A1A8BC] gv-transition hover:border-[#31374A] hover:text-[#F1F5F9] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/12 bg-[#0a0a0a] px-3 text-xs font-medium text-[#b8b8b8] gv-transition hover:border-white/30 hover:text-white cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Clear history</span>
@@ -178,15 +178,15 @@ export function DiscoveryCollectionPage() {
           </div>
 
           {visibleList.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#31374A] bg-[#11131A]/60 px-6 py-14 text-center">
-              <h2 className="font-display text-lg font-medium text-[#F1F5F9]">
+            <div className="rounded-xl border border-dashed border-white/12 bg-[#0a0a0a]/60 px-6 py-14 text-center">
+              <h2 className="font-display text-lg font-medium text-white">
                 {activeTab === 'collection'
                   ? 'Your game collection is empty'
                   : activeTab === 'favourites'
                     ? 'No favourite games saved yet'
                     : 'No recently viewed games'}
               </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#8B93A9]">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#9a9a9a]">
                 {activeTab === 'recent'
                   ? 'Open any game detail page from the catalogue and it will appear here automatically.'
                   : 'Browse the Game Discovery catalogue to save games locally in this browser.'}
@@ -218,23 +218,23 @@ export function DiscoveryCollectionPage() {
           {/* Persistent local discovery preferences */}
           <section
             aria-labelledby="discovery-preferences-heading"
-            className="rounded-xl border border-[#222634] bg-[#11131A] p-6"
+            className="rounded-xl border border-white/12 bg-[#0a0a0a] p-6"
           >
             <div className="flex items-center gap-2">
               <SlidersHorizontal
-                className="h-4 w-4 text-[#60A5FA]"
+                className="h-4 w-4 text-white"
                 aria-hidden="true"
               />
               <h2
                 id="discovery-preferences-heading"
-                className="font-display text-base font-semibold text-[#F1F5F9]"
+                className="font-display text-base font-semibold text-white"
               >
                 Discovery preferences
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#6E768E]">
+            <p className="mt-1 text-xs text-[#767676]">
               Applied automatically when visiting{' '}
-              <Link to={DISCOVERY_ROUTES.discovery} className="text-[#60A5FA] hover:underline">
+              <Link to={DISCOVERY_ROUTES.discovery} className="text-white hover:underline">
                 /discovery
               </Link>
               . Stored in local browser storage.
@@ -242,13 +242,13 @@ export function DiscoveryCollectionPage() {
 
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs text-[#8B93A9]">Default platform</span>
+                <span className="text-xs text-[#9a9a9a]">Default platform</span>
                 <select
                   value={preferences.defaultPlatform}
                   onChange={(event) =>
                     updatePreferences({ defaultPlatform: event.target.value })
                   }
-                  className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] focus:border-[#3B82F6] focus:outline-none"
+                  className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white focus:border-white/55 focus:outline-none"
                 >
                   {DISCOVERY_PLATFORM_OPTIONS.map((option) => (
                     <option key={option.slug} value={option.slug}>
@@ -259,7 +259,7 @@ export function DiscoveryCollectionPage() {
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs text-[#8B93A9]">Default sort</span>
+                <span className="text-xs text-[#9a9a9a]">Default sort</span>
                 <select
                   value={preferences.defaultSort}
                   onChange={(event) =>
@@ -267,7 +267,7 @@ export function DiscoveryCollectionPage() {
                       defaultSort: event.target.value as DiscoverySortOption,
                     })
                   }
-                  className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] focus:border-[#3B82F6] focus:outline-none"
+                  className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white focus:border-white/55 focus:outline-none"
                 >
                   {DISCOVERY_SORT_OPTIONS.map((option) => (
                     <option key={option.slug} value={option.slug}>
@@ -278,7 +278,7 @@ export function DiscoveryCollectionPage() {
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-xs text-[#8B93A9]">Games per page</span>
+                <span className="text-xs text-[#9a9a9a]">Games per page</span>
                 <select
                   value={preferences.pageSize}
                   onChange={(event) =>
@@ -286,7 +286,7 @@ export function DiscoveryCollectionPage() {
                       pageSize: Number.parseInt(event.target.value, 10),
                     })
                   }
-                  className="h-10 rounded-lg border border-[#222634] bg-[#090A0F] px-3 text-sm text-[#F1F5F9] focus:border-[#3B82F6] focus:outline-none"
+                  className="h-10 rounded-lg border border-white/12 bg-black px-3 text-sm text-white focus:border-white/55 focus:outline-none"
                 >
                   {[8, 12, 16, 20].map((size) => (
                     <option key={size} value={size}>

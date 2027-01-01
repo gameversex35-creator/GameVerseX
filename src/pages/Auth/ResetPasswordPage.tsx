@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { confirmPasswordReset, verifyPasswordResetCode } from 'firebase/auth';
 import { ArrowLeft, Eye, EyeOff, KeyRound, Loader2 } from 'lucide-react';
 import {
   AuthAlert,
@@ -8,11 +9,21 @@ import {
   isPasswordStrongEnough,
 } from '../../components/auth/AuthCardLayout';
 import { ApiError } from '../../config/api';
+import { firebaseAuth } from '../../config/firebase';
+import { formatFirebaseAuthError } from '../../context/AuthContext';
 import { resetPasswordWithToken } from '../../services/authApi';
 
 export const ResetPasswordPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const token = (searchParams.get('token') ?? '').trim();
+  const oobCode = (searchParams.get('oobCode') ?? '').trim();
+  const mode = (searchParams.get('mode') ?? '').trim();
+  const legacyToken = (searchParams.get('token') ?? '').trim();
+
+  const isFirebaseLink = Boolean(oobCode && (!mode || mode === 'resetPassword'));
+
+  const [checkingCode, setCheckingCode] = useState(isFirebaseLink);
+  const [codeError, setCodeError] = useState<string | null>(null);
+  const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -25,15 +36,43 @@ export const ResetPasswordPage: React.FC = () => {
   const confirmMismatch =
     confirmPassword.length > 0 && password !== confirmPassword;
 
+  useEffect(() => {
+    if (!isFirebaseLink) {
+      setCheckingCode(false);
+      return;
+    }
+    if (!firebaseAuth) {
+      setCheckingCode(false);
+      setCodeError('Firebase Authentication is not configured.');
+      return;
+    }
+
+    let active = true;
+    setCheckingCode(true);
+    verifyPasswordResetCode(firebaseAuth, oobCode)
+      .then((email) => {
+        if (!active) return;
+        setVerifiedEmail(email);
+        setCodeError(null);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setCodeError(formatFirebaseAuthError(err));
+      })
+      .finally(() => {
+        if (active) setCheckingCode(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isFirebaseLink, oobCode]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     setError(null);
 
-    if (!token) {
-      setError('Missing password reset token. Please request a new link.');
-      return;
-    }
     if (!isPasswordStrongEnough(password)) {
       setError(
         'Password must be 8–128 characters and include at least one letter and one number.'
@@ -47,17 +86,32 @@ export const ResetPasswordPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const res = await resetPasswordWithToken({ token, password });
-      setSuccessMessage(
-        res.message ||
+      if (isFirebaseLink) {
+        if (!firebaseAuth) {
+          throw new Error('Firebase Authentication is not configured.');
+        }
+        await confirmPasswordReset(firebaseAuth, oobCode, password);
+        setSuccessMessage(
           'Your password has been reset. Please sign in with your new password.'
-      );
+        );
+      } else if (legacyToken) {
+        const res = await resetPasswordWithToken({
+          token: legacyToken,
+          password,
+        });
+        setSuccessMessage(
+          res.message ||
+            'Your password has been reset. Please sign in with your new password.'
+        );
+      } else {
+        setError('Missing password reset code. Please request a new link.');
+      }
     } catch (err) {
-      setError(
-        err instanceof ApiError
-          ? err.message
-          : 'Unable to reset password. This link may have expired or been used.'
-      );
+      if (err instanceof ApiError) {
+        setError(err.message);
+      } else {
+        setError(formatFirebaseAuthError(err));
+      }
     } finally {
       setSubmitting(false);
     }
@@ -67,24 +121,37 @@ export const ResetPasswordPage: React.FC = () => {
     <AuthCardLayout
       icon={<KeyRound className="h-5 w-5" aria-hidden="true" />}
       title="Reset Password"
-      subtitle="Choose a strong new password for your GameVerseX account."
+      subtitle={
+        verifiedEmail
+          ? `Choose a strong new password for ${verifiedEmail}.`
+          : 'Choose a strong new password for your GameVerseX account.'
+      }
     >
-      {!token ? (
+      {checkingCode ? (
+        <div
+          role="status"
+          className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#050507] p-4 text-xs text-gray-200"
+        >
+          <Loader2 className="h-4 w-4 animate-spin text-white" aria-hidden="true" />
+          <span>Validating reset link...</span>
+        </div>
+      ) : (!isFirebaseLink && !legacyToken) || codeError ? (
         <div className="space-y-4">
           <AuthAlert variant="error">
-            <strong>Missing or Invalid Reset Link.</strong> This page requires a
-            valid password reset token from your email.
+            <strong>Missing or Invalid Reset Link.</strong>{' '}
+            {codeError ||
+              'This page requires a valid password reset link from your email.'}
           </AuthAlert>
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/forgot-password"
-              className="rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+              className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
             >
               Request a New Link
             </Link>
             <Link
               to="/signin"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#101216] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#050507] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to Sign In</span>
@@ -96,7 +163,7 @@ export const ResetPasswordPage: React.FC = () => {
           <AuthAlert variant="success">{successMessage}</AuthAlert>
           <Link
             to="/signin"
-            className="inline-flex rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+            className="inline-flex rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
           >
             Sign In with New Password
           </Link>
@@ -120,7 +187,7 @@ export const ResetPasswordPage: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a strong new password"
                 disabled={submitting}
-                className="w-full rounded-lg border border-white/12 bg-[#101216] py-2 pl-3 pr-10 text-xs sm:text-[13px] text-white placeholder:text-gray-500 transition focus:border-[#18a0fb] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#18a0fb] disabled:opacity-60"
+                className="w-full rounded-lg border border-white/12 bg-[#050507] py-2 pl-3 pr-10 text-xs sm:text-[13px] text-white placeholder:text-gray-500 transition focus:border-white/55 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 disabled:opacity-60"
                 required
               />
               <button
@@ -128,7 +195,7 @@ export const ResetPasswordPage: React.FC = () => {
                 disabled={submitting}
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb] disabled:opacity-50"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 transition hover:text-white disabled:opacity-50"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -158,10 +225,10 @@ export const ResetPasswordPage: React.FC = () => {
                 placeholder="Re-enter your new password"
                 disabled={submitting}
                 aria-invalid={confirmMismatch}
-                className={`w-full rounded-lg border bg-[#101216] py-2 pl-3 pr-10 text-xs sm:text-[13px] text-white placeholder:text-gray-500 transition focus:outline-none focus-visible:ring-1 disabled:opacity-60 ${
+                className={`w-full rounded-lg border bg-[#050507] py-2 pl-3 pr-10 text-xs sm:text-[13px] text-white placeholder:text-gray-500 transition focus:outline-none focus-visible:ring-1 disabled:opacity-60 ${
                   confirmMismatch
                     ? 'border-rose-500/60 focus:border-rose-400 focus-visible:ring-rose-400'
-                    : 'border-white/12 focus:border-[#18a0fb] focus-visible:ring-[#18a0fb]'
+                    : 'border-white/12 focus:border-white/55 focus-visible:ring-white/40'
                 }`}
                 required
               />
@@ -174,7 +241,7 @@ export const ResetPasswordPage: React.FC = () => {
                     ? 'Hide confirm password'
                     : 'Show confirm password'
                 }
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb] disabled:opacity-50"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 transition hover:text-white disabled:opacity-50"
               >
                 {showConfirm ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -195,7 +262,7 @@ export const ResetPasswordPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#18a0fb] py-2.5 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white py-2.5 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting && (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -205,7 +272,7 @@ export const ResetPasswordPage: React.FC = () => {
 
           <Link
             to="/signin"
-            className="inline-flex items-center justify-center gap-1.5 rounded text-xs font-medium text-gray-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+            className="inline-flex items-center justify-center gap-1.5 rounded text-xs font-medium text-gray-400 transition hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Sign In</span>

@@ -1,12 +1,15 @@
 import type { Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
+import { env } from '../config/env.js';
 
 export class HttpError extends Error {
   statusCode: number;
+  code?: string;
 
-  constructor(statusCode: number, message: string) {
+  constructor(statusCode: number, message: string, code?: string) {
     super(message);
     this.statusCode = statusCode;
+    this.code = code;
     this.name = 'HttpError';
   }
 }
@@ -20,6 +23,7 @@ export function errorHandler(
   if (err instanceof HttpError) {
     res.status(err.statusCode).json({
       ok: false,
+      ...(err.code ? { code: err.code } : {}),
       error: err.message,
     });
     return;
@@ -63,11 +67,17 @@ export function errorHandler(
     return;
   }
 
-  const message =
-    err instanceof Error ? err.message : 'Internal server error';
+  // Always log unexpected server errors internally (never exposed to production clients)
+  console.error('[GameVerseX API] Unhandled error:', err);
+
+  const safeMessage = env.isProduction
+    ? 'Internal server error.'
+    : err instanceof Error
+      ? err.message
+      : 'Internal server error.';
 
   res.status(500).json({
     ok: false,
-    error: message,
+    error: safeMessage,
   });
 }

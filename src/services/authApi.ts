@@ -6,6 +6,22 @@ interface DataResponse<T> {
   data: T;
   message?: string;
   verificationEmailSent?: boolean;
+  created?: boolean;
+  linked?: boolean;
+}
+
+export function syncFirebaseProfile(
+  idToken: string,
+  payload?: { username?: string; displayName?: string }
+) {
+  return apiRequest<DataResponse<AuthUser>>('/auth/sync', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+    body: JSON.stringify(payload ?? {}),
+    skipAuthRefresh: true,
+  });
 }
 
 export function registerAccount(payload: {

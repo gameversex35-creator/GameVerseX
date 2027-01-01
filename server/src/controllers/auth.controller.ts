@@ -14,6 +14,7 @@ import {
   resendVerificationForUser,
   resetPasswordWithToken,
   revokeUserSessions,
+  syncFirebaseUserProfile,
   updateCurrentUserProfile,
   verifyEmailWithToken,
 } from '../services/auth.service.js';
@@ -262,6 +263,27 @@ export async function getMe(req: Request, res: Response): Promise<void> {
 
   const user = await getCurrentUserProfile(req.authUser.id);
   res.json({ ok: true, data: user });
+}
+
+export async function syncFirebaseUser(
+  req: Request,
+  res: Response
+): Promise<void> {
+  if (!req.firebaseIdentity?.uid) {
+    throw new HttpError(401, 'A valid Firebase ID token is required.');
+  }
+
+  const result = await syncFirebaseUserProfile(req.firebaseIdentity, {
+    username: req.body?.username,
+    displayName: req.body?.displayName,
+  });
+
+  res.status(result.created ? 201 : 200).json({
+    ok: true,
+    created: result.created,
+    linked: result.linked,
+    data: result.user,
+  });
 }
 
 export async function updateMe(req: Request, res: Response): Promise<void> {

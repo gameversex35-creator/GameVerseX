@@ -21,7 +21,8 @@
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "rss-parser": "^3.13.0"
   },
   "devDependencies": {
     "@types/bcryptjs": "^3.0.0",

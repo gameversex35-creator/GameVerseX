@@ -66,7 +66,7 @@ export const StarRatingInput: React.FC<StarRatingInputProps> = ({
             aria-label={`${star} star${star === 1 ? '' : 's'}`}
             onMouseEnter={() => setHovered(star)}
             onClick={() => onChange(star)}
-            className="rounded p-0.5 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#18a0fb] disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded p-0.5 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Star
               className={`h-6 w-6 transition ${

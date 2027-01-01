@@ -25,7 +25,16 @@ import { TipsGamesPage } from './pages/GameHubGuide/TipsGamesPage';
 import { GameTipsGuidesPage } from './pages/GameHubGuide/GameTipsGuidesPage';
 import { TipGuideDetailPage } from './pages/GameHubGuide/TipGuideDetailPage';
 import { TipsGuideEditorPage } from './pages/GameHubGuide/TipsGuideEditorPage';
-import { MarketplacePage } from './pages/Marketplace/MarketplacePage';
+import {
+  MarketCartPage,
+  MarketCategoriesPage,
+  MarketCheckoutPage,
+  MarketHomePage,
+  MarketOrdersPage,
+  MarketProductDetailPage,
+  MarketplaceProvider,
+  MarketWishlistPage,
+} from './features/marketplace';
 import { PluginStorePage } from './pages/PluginStore/PluginStorePage';
 import { PluginDetailPage } from './pages/PluginStore/PluginDetailPage';
 import { PluginSubmitPage } from './pages/PluginStore/PluginSubmitPage';
@@ -38,11 +47,13 @@ import { ResetPasswordPage } from './pages/Auth/ResetPasswordPage';
 import { ProfilePage } from './pages/Auth/ProfilePage';
 import { AdminDashboardPage } from './pages/Admin/AdminDashboardPage';
 import { DownloadPage } from './pages/Download/DownloadPage';
+import { NewsHubPage } from './features/news-hub';
 
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <MarketplaceProvider>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/discovery" element={<GameDiscoveryPage />} />
@@ -143,7 +154,29 @@ export const App: React.FC = () => {
             path="/guides/tips/guide/:id"
             element={<TipGuideDetailPage />}
           />
-          <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/marketplace" element={<MarketHomePage />} />
+          <Route
+            path="/marketplace/categories"
+            element={<MarketCategoriesPage />}
+          />
+          <Route
+            path="/marketplace/categories/:slug"
+            element={<MarketCategoriesPage />}
+          />
+          <Route
+            path="/marketplace/product/:slug"
+            element={<MarketProductDetailPage />}
+          />
+          <Route path="/marketplace/cart" element={<MarketCartPage />} />
+          <Route
+            path="/marketplace/wishlist"
+            element={<MarketWishlistPage />}
+          />
+          <Route
+            path="/marketplace/checkout"
+            element={<MarketCheckoutPage />}
+          />
+          <Route path="/marketplace/orders" element={<MarketOrdersPage />} />
           <Route path="/plugins" element={<PluginStorePage />} />
           <Route
             path="/plugins/submit"
@@ -171,6 +204,7 @@ export const App: React.FC = () => {
           />
           <Route path="/plugins/:slug" element={<PluginDetailPage />} />
           <Route path="/download" element={<DownloadPage />} />
+          <Route path="/news-hub" element={<NewsHubPage />} />
           <Route path="/signin" element={<SignInPage />} />
           <Route path="/signup" element={<SignUpPage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
@@ -194,6 +228,7 @@ export const App: React.FC = () => {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </MarketplaceProvider>
       </AuthProvider>
     </BrowserRouter>
   );

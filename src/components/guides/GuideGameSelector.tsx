@@ -75,7 +75,7 @@ export const GuideGameSelector: React.FC<GuideGameSelectorProps> = ({
           value={selectedGameId}
           onChange={(e) => onSelectGameId(e.target.value)}
           disabled={loading || disabled}
-          className="w-full rounded-lg border border-white/12 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white focus:border-[#18a0fb] focus:outline-none disabled:opacity-60"
+          className="w-full rounded-lg border border-white/12 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white focus:border-white/55 focus:outline-none disabled:opacity-60"
           required
         >
           <option value="">
@@ -99,7 +99,7 @@ export const GuideGameSelector: React.FC<GuideGameSelectorProps> = ({
           maxLength={140}
           placeholder="Enter game name (e.g., GTA V, Cyberpunk 2077, Minecraft)"
           disabled={disabled}
-          className={`${games.length > 0 ? 'mt-2' : ''} w-full rounded-lg border border-white/12 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none`}
+          className={`${games.length > 0 ? 'mt-2' : ''} w-full rounded-lg border border-white/12 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none`}
           required
         />
       )}

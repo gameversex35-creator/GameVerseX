@@ -10,16 +10,16 @@ export function DiscoverySubNav() {
   ]).size;
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-2 border-b-2 px-1 pb-3 text-sm font-medium whitespace-nowrap shrink-0 gv-transition ${
+    `inline-flex items-center gap-2 border-b-2 px-1 pb-3 text-sm font-medium whitespace-nowrap shrink-0 transition ${
       isActive
-        ? 'border-[#3B82F6] text-[#F1F5F9]'
-        : 'border-transparent text-[#8B93A9] hover:text-[#F1F5F9]'
+        ? 'border-white text-white'
+        : 'border-transparent text-[#9a9a9a] hover:text-white'
     }`;
 
   return (
     <nav
       aria-label="Game Discovery sections"
-      className="flex items-center gap-6 overflow-x-auto border-b border-[#222634]"
+      className="flex items-center gap-6 overflow-x-auto border-b border-white/12"
     >
       <NavLink to={DISCOVERY_ROUTES.discovery} end className={linkClass}>
         Catalogue
@@ -30,7 +30,7 @@ export function DiscoverySubNav() {
       <NavLink to={DISCOVERY_ROUTES.discoveryCollection} className={linkClass}>
         <span>My Collection</span>
         {savedCount > 0 ? (
-          <span className="font-mono text-xs text-[#60A5FA] tabular-nums">
+          <span className="gvx-chip px-1.5 py-0.5 font-mono text-[10px] tabular-nums">
             {savedCount}
           </span>
         ) : null}

@@ -249,7 +249,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
     return (
       <AppShell>
         <div className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-gray-400">
-          <Loader2 className="h-5 w-5 animate-spin text-[#18a0fb]" />
+          <Loader2 className="h-5 w-5 animate-spin text-white" />
           <span>Loading optimization guide editor...</span>
         </div>
       </AppShell>
@@ -321,9 +321,9 @@ export const OptimizationGuideEditorPage: React.FC = () => {
         )}
 
         {previewMode ? (
-          <div className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6">
+          <div className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6">
             <div className="border-b border-white/10 pb-4">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#18a0fb]/15 px-2.5 py-1 text-[11px] font-semibold text-[#5dc1ff]">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/12 px-2.5 py-1 text-[11px] font-semibold text-white">
                 <Settings className="h-3.5 w-3.5" />
                 <span>Preview Mode</span>
               </span>
@@ -352,7 +352,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
             {hasHardwareInfo && (
               <div className="rounded-xl border border-white/10 bg-[#111318] p-4">
                 <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-300">
-                  <Cpu className="h-4 w-4 text-[#18a0fb]" />
+                  <Cpu className="h-4 w-4 text-white" />
                   <span>Test / Reference Hardware</span>
                 </h3>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -406,7 +406,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                   </p>
                 )}
                 {sec.settings.length > 0 && (
-                  <div className="divide-y divide-white/10 rounded-lg border border-white/10 bg-[#161920]">
+                  <div className="divide-y divide-white/10 rounded-lg border border-white/10 bg-[#0a0a0a]">
                     {sec.settings.map((s, sIdx) => (
                       <div
                         key={sIdx}
@@ -422,7 +422,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                             </p>
                           )}
                         </div>
-                        <span className="inline-flex w-fit shrink-0 rounded-md bg-[#18a0fb]/15 px-2.5 py-1 text-xs font-semibold text-[#5dc1ff]">
+                        <span className="inline-flex w-fit shrink-0 rounded-md bg-white/12 px-2.5 py-1 text-xs font-semibold text-white">
                           {s.recommendedValue || '—'}
                         </span>
                       </div>
@@ -438,7 +438,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             {/* Guide Info */}
-            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#161920] p-5">
+            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5">
               <h2 className="text-sm font-bold text-white">Guide Information</h2>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -466,7 +466,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g., Cyberpunk 2077 — Best Graphics & 144 FPS Settings"
-                    className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                    className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                     required
                   />
                 </div>
@@ -494,7 +494,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                   value={introduction}
                   onChange={(e) => setIntroduction(e.target.value)}
                   placeholder="Brief overview of what this optimization guide achieves..."
-                  className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
               </div>
 
@@ -507,16 +507,16 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Overall notes, patch version, driver recommendations..."
-                  className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
               </div>
             </section>
 
             {/* Optional Hardware Information */}
-            <section className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#161920] p-5">
+            <section className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5">
               <div className="flex items-center justify-between">
                 <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Cpu className="h-4 w-4 text-[#18a0fb]" />
+                  <Cpu className="h-4 w-4 text-white" />
                   <span>Hardware Information (Optional)</span>
                 </h2>
                 <span className="text-[11px] text-gray-500">
@@ -531,7 +531,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                     setHardware((h) => ({ ...h, cpu: e.target.value }))
                   }
                   placeholder="CPU (e.g., Ryzen 7 7800X3D)"
-                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -540,7 +540,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                     setHardware((h) => ({ ...h, gpu: e.target.value }))
                   }
                   placeholder="GPU (e.g., RTX 4070 Super)"
-                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -549,7 +549,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                     setHardware((h) => ({ ...h, ram: e.target.value }))
                   }
                   placeholder="RAM (e.g., 32 GB DDR5)"
-                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -558,7 +558,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                     setHardware((h) => ({ ...h, targetFps: e.target.value }))
                   }
                   placeholder="Target FPS (e.g., 144 FPS @ 1440p)"
-                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 />
               </div>
             </section>
@@ -568,7 +568,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-                    <Sliders className="h-4 w-4 text-[#18a0fb]" />
+                    <Sliders className="h-4 w-4 text-white" />
                     <span>Configuration Sections ({sections.length})</span>
                   </h2>
                   <p className="text-[11px] text-gray-400">
@@ -580,7 +580,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                   onClick={() =>
                     setSections((prev) => [...prev, createEmptySection()])
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add Configuration Section</span>
@@ -598,7 +598,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                         createEmptySection(preset),
                       ])
                     }
-                    className="rounded-md border border-white/10 bg-[#161920] px-2.5 py-1 text-[11px] text-gray-300 transition hover:border-[#18a0fb]/50 hover:text-white"
+                    className="rounded-md border border-white/10 bg-[#0a0a0a] px-2.5 py-1 text-[11px] text-gray-300 transition hover:border-white/45 hover:text-white"
                   >
                     + {preset}
                   </button>
@@ -608,10 +608,10 @@ export const OptimizationGuideEditorPage: React.FC = () => {
               {sections.map((section, sIdx) => (
                 <div
                   key={sIdx}
-                  className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#161920] p-5"
+                  className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5"
                 >
                   <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#5dc1ff]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-white">
                       Section {sIdx + 1}
                     </span>
                     <div className="flex items-center gap-1">
@@ -665,7 +665,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                         }))
                       }
                       placeholder="Section Title (e.g., Graphics Settings, Display Settings)"
-                      className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs font-medium text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs font-medium text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                       required
                     />
                     <textarea
@@ -678,7 +678,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                         }))
                       }
                       placeholder="Section description or context (optional)..."
-                      className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                     />
                   </div>
 
@@ -696,7 +696,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                             settings: [...sec.settings, createEmptySetting()],
                           }))
                         }
-                        className="inline-flex items-center gap-1 rounded-md border border-[#18a0fb]/40 bg-[#18a0fb]/10 px-2.5 py-1 text-[11px] font-semibold text-[#5dc1ff] transition hover:bg-[#18a0fb]/20"
+                        className="inline-flex items-center gap-1 rounded-md border border-white/28 bg-white/8 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/12"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>Add Setting</span>
@@ -773,7 +773,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                               }))
                             }
                             placeholder="Setting Name (e.g., Texture Quality)"
-                            className="rounded-lg border border-white/10 bg-[#161920] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                            className="rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                           />
                           <input
                             type="text"
@@ -792,7 +792,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                               }))
                             }
                             placeholder="Recommended Value (e.g., High / 1920x1080)"
-                            className="rounded-lg border border-white/10 bg-[#161920] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                            className="rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                           />
                         </div>
 
@@ -810,7 +810,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
                             }))
                           }
                           placeholder="Explanation (e.g., Provides detailed textures while maintaining FPS)"
-                          className="rounded-lg border border-white/10 bg-[#161920] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                          className="rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                         />
                       </div>
                     ))}
@@ -849,7 +849,7 @@ export const OptimizationGuideEditorPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#18a0fb] px-5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#35b2ff] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2 text-xs font-semibold text-black shadow-xs transition hover:bg-[#e5e5e5] disabled:opacity-60"
               >
                 {submitting ? (
                   <>

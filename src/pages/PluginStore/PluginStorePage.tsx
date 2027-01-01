@@ -61,7 +61,7 @@ const DiscoverySection: React.FC<DiscoverySectionProps> = ({
     <section aria-labelledby={id} className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#18a0fb]/12 text-[#38bdf8]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/8 text-white">
             {icon}
           </span>
           <div>
@@ -221,7 +221,7 @@ export const PluginStorePage: React.FC = () => {
             <div className="text-[10px] text-gray-400">Categories</div>
           </div>
           <div className="rounded-lg border border-white/8 bg-[#181c23] p-2.5">
-            <div className="text-base font-bold text-[#38bdf8]">
+            <div className="text-base font-bold text-white">
               {discoverLoading ? '—' : (discover?.totals.totalDownloads ?? 0)}
             </div>
             <div className="text-[10px] text-gray-400">Downloads</div>
@@ -265,7 +265,7 @@ export const PluginStorePage: React.FC = () => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <Puzzle className="h-4 w-4 text-[#38bdf8]" />
+                    <Puzzle className="h-4 w-4 text-white" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -347,7 +347,7 @@ export const PluginStorePage: React.FC = () => {
             )}
             <Link
               to="/plugins/submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#35b2ff]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-black shadow-xs transition hover:bg-[#e5e5e5]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Submit Plugin</span>
@@ -356,7 +356,7 @@ export const PluginStorePage: React.FC = () => {
         </div>
 
         {/* Search, Categories & Sort Controls */}
-        <section className="space-y-3 rounded-2xl border border-white/8 bg-[#161920] p-4">
+        <section className="space-y-3 rounded-2xl border border-white/8 bg-[#0a0a0a] p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search
@@ -369,7 +369,7 @@ export const PluginStorePage: React.FC = () => {
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search plugins by name or description..."
                 aria-label="Search plugins"
-                className="w-full rounded-lg border border-white/10 bg-[#101216] py-2 pl-9 pr-4 text-xs sm:text-[13px] text-gray-100 placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#050507] py-2 pl-9 pr-4 text-xs sm:text-[13px] text-gray-100 placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
               />
             </div>
 
@@ -385,7 +385,7 @@ export const PluginStorePage: React.FC = () => {
                   setPage(1);
                 }}
                 aria-label="Sort plugins"
-                className="rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs font-medium text-gray-200 focus:border-[#18a0fb] focus:outline-none"
+                className="rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs font-medium text-gray-200 focus:border-white/55 focus:outline-none"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -405,8 +405,8 @@ export const PluginStorePage: React.FC = () => {
               }}
               className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                 selectedCategory === 'all'
-                  ? 'bg-[#18a0fb] text-white'
-                  : 'border border-white/10 bg-[#101216] text-gray-300 hover:border-white/25 hover:text-white'
+                  ? 'bg-white text-black'
+                  : 'border border-white/10 bg-[#050507] text-gray-300 hover:border-white/25 hover:text-white'
               }`}
             >
               All Categories
@@ -423,8 +423,8 @@ export const PluginStorePage: React.FC = () => {
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                     active
-                      ? 'bg-[#18a0fb] text-white'
-                      : 'border border-white/10 bg-[#101216] text-gray-300 hover:border-white/25 hover:text-white'
+                      ? 'bg-white text-black'
+                      : 'border border-white/10 bg-[#050507] text-gray-300 hover:border-white/25 hover:text-white'
                   }`}
                 >
                   <span>{cat.name}</span>
@@ -444,7 +444,7 @@ export const PluginStorePage: React.FC = () => {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="ml-auto text-[11px] font-semibold text-[#38bdf8] hover:underline"
+                className="ml-auto text-[11px] font-semibold text-white hover:underline"
               >
                 Clear Filters
               </button>
@@ -576,7 +576,7 @@ export const PluginStorePage: React.FC = () => {
 
           {!catalogLoading && !catalogError && catalogPlugins.length === 0 && (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-white/8 bg-[#171a20] p-10 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#18a0fb]/15 text-[#38bdf8]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/12 text-white">
                 <Puzzle className="h-6 w-6" />
               </div>
               <h3 className="mt-3 text-sm font-semibold text-white">
@@ -601,7 +601,7 @@ export const PluginStorePage: React.FC = () => {
                 )}
                 <Link
                   to="/plugins/submit"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#35b2ff]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-[#e5e5e5]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Submit Plugin

@@ -93,7 +93,7 @@ export const MyPluginSubmissionsPage: React.FC = () => {
 
           <Link
             to="/plugins/submit"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#18a0fb] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
           >
             <Plus className="h-4 w-4" />
             <span>Submit Plugin</span>
@@ -105,7 +105,7 @@ export const MyPluginSubmissionsPage: React.FC = () => {
             {Array.from({ length: 3 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-24 animate-pulse rounded-xl border border-white/8 bg-[#161920]"
+                className="h-24 animate-pulse rounded-xl border border-white/8 bg-[#0a0a0a]"
               />
             ))}
           </div>
@@ -129,8 +129,8 @@ export const MyPluginSubmissionsPage: React.FC = () => {
         )}
 
         {!loading && !error && plugins.length === 0 && (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/8 bg-[#161920] p-10 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#18a0fb]/15 text-[#38bdf8]">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/8 bg-[#0a0a0a] p-10 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/12 text-white">
               <Puzzle className="h-6 w-6" />
             </div>
             <h2 className="mt-3 text-sm font-semibold text-white">
@@ -142,7 +142,7 @@ export const MyPluginSubmissionsPage: React.FC = () => {
             </p>
             <Link
               to="/plugins/submit"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#35b2ff]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-[#e5e5e5]"
             >
               <Plus className="h-3.5 w-3.5" />
               Submit Plugin
@@ -163,10 +163,10 @@ export const MyPluginSubmissionsPage: React.FC = () => {
                 return (
                   <article
                     key={plugin._id}
-                    className="flex flex-col gap-4 rounded-xl border border-white/8 bg-[#161920] p-4 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-4 rounded-xl border border-white/8 bg-[#0a0a0a] p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex min-w-0 items-center gap-3.5">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#101216]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#050507]">
                         {plugin.icon ? (
                           <img
                             src={resolveMediaUrl(plugin.icon)}
@@ -174,7 +174,7 @@ export const MyPluginSubmissionsPage: React.FC = () => {
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <Puzzle className="h-6 w-6 text-[#38bdf8]" />
+                          <Puzzle className="h-6 w-6 text-white" />
                         )}
                       </div>
 
@@ -204,7 +204,7 @@ export const MyPluginSubmissionsPage: React.FC = () => {
                       {plugin.status === 'published' && (
                         <Link
                           to={`/plugins/${encodeURIComponent(plugin.slug)}`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-[#101216] px-3 py-1.5 text-xs font-medium text-gray-200 hover:border-white/25 hover:text-white"
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-[#050507] px-3 py-1.5 text-xs font-medium text-gray-200 hover:border-white/25 hover:text-white"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           View
@@ -212,7 +212,7 @@ export const MyPluginSubmissionsPage: React.FC = () => {
                       )}
                       <Link
                         to={`/plugins/edit/${encodeURIComponent(plugin._id)}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#18a0fb]/40 bg-[#18a0fb]/15 px-3 py-1.5 text-xs font-semibold text-[#5dc1ff] hover:bg-[#18a0fb]/25"
+                        className="inline-flex items-center gap-1 rounded-lg border border-white/28 bg-white/12 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/16"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                         Edit

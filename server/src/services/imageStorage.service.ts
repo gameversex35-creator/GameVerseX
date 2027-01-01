@@ -2,12 +2,15 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { env } from '../config/env.js';
 import { HttpError } from '../middleware/errorHandler.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const LOCAL_UPLOADS_ROOT = path.resolve(__dirname, '../../uploads');
+export const LOCAL_UPLOADS_ROOT = env.uploadsDir
+  ? path.resolve(env.uploadsDir)
+  : path.resolve(__dirname, '../../uploads');
 export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export const ALLOWED_IMAGE_MIME_TYPES = {
@@ -105,14 +108,24 @@ export function validateImageBuffer(
 }
 
 /**
- * Development-only local disk image storage.
- * Replace with a cloud object/CDN provider (e.g. Cloudinary or S3) before production deployment.
+ * Local disk image storage.
+ * - In development: stores files under `server/uploads` (or `UPLOADS_DIR`).
+ * - In production: refuses writes with HTTP 503 unless `UPLOADS_DIR` is explicitly
+ *   configured (e.g. a mounted Render Persistent Disk at `/var/data/uploads`).
  */
 class LocalDiskImageStorageProvider implements ImageStorageProvider {
-  readonly providerName = 'local-dev-disk';
-  readonly isProductionReady = false;
+  readonly providerName = env.uploadsDir ? 'persistent-disk' : 'local-dev-disk';
+  readonly isProductionReady = Boolean(env.uploadsDir);
 
   async saveImage(input: UploadedImageInput): Promise<StoredImageResult> {
+    if (env.isProduction && !env.uploadsDir) {
+      throw new HttpError(
+        503,
+        'Image uploads are currently disabled until persistent storage is configured.',
+        'UPLOADS_DISABLED'
+      );
+    }
+
     const validMime = validateImageBuffer(
       input.buffer,
       input.mimeType,

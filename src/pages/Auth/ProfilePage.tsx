@@ -83,7 +83,7 @@ export const ProfilePage: React.FC = () => {
   return (
     <AppShell>
       <div className="mx-auto max-w-2xl space-y-5">
-        <div className="rounded-2xl border border-white/8 bg-[#161920] p-5">
+        <div className="rounded-2xl border border-white/8 bg-[#0a0a0a] p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3.5">
               {user.profileImage ? (
@@ -93,7 +93,7 @@ export const ProfilePage: React.FC = () => {
                   className="h-14 w-14 rounded-full border border-white/15 object-cover"
                 />
               ) : (
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-[#1f2530] text-[#38bdf8]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-[#1f2530] text-white">
                   <UserCircle2 className="h-8 w-8" />
                 </div>
               )}
@@ -105,7 +105,7 @@ export const ProfilePage: React.FC = () => {
                   @{user.username} · {user.email}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#18a0fb]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#38bdf8]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-white">
                     <ShieldCheck className="h-3 w-3" />
                     <span>{user.role}</span>
                   </span>
@@ -162,7 +162,7 @@ export const ProfilePage: React.FC = () => {
 
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-white/8 bg-[#161920] p-5 space-y-4"
+          className="rounded-2xl border border-white/8 bg-[#0a0a0a] p-5 space-y-4"
         >
           <h2 className="text-sm font-bold text-white">Profile Settings</h2>
 
@@ -180,7 +180,7 @@ export const ProfilePage: React.FC = () => {
               onChange={(e) => setDisplayName(e.target.value)}
               maxLength={64}
               disabled={saving}
-              className="w-full rounded-lg border border-white/12 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white focus:border-[#18a0fb] focus:outline-none"
+              className="w-full rounded-lg border border-white/12 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white focus:border-white/55 focus:outline-none"
               required
             />
           </div>
@@ -200,7 +200,7 @@ export const ProfilePage: React.FC = () => {
               maxLength={500}
               placeholder="Tell the GameVerseX community what you play or create..."
               disabled={saving}
-              className="w-full rounded-lg border border-white/12 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+              className="w-full rounded-lg border border-white/12 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
             />
           </div>
 
@@ -222,7 +222,7 @@ export const ProfilePage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:opacity-60"
             >
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>{saving ? 'Saving...' : 'Save Changes'}</span>

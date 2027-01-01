@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { applyActionCode } from 'firebase/auth';
 import { Loader2, MailCheck } from 'lucide-react';
 import {
   AuthAlert,
   AuthCardLayout,
 } from '../../components/auth/AuthCardLayout';
 import { ApiError } from '../../config/api';
-import { useAuth } from '../../context/AuthContext';
+import { firebaseAuth } from '../../config/firebase';
+import { formatFirebaseAuthError, useAuth } from '../../context/AuthContext';
 import {
   resendVerificationEmail,
   verifyEmailToken,
@@ -14,98 +16,154 @@ import {
 
 export const VerifyEmailPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const token = (searchParams.get('token') ?? '').trim();
-  const { isAuthenticated, refreshUser } = useAuth();
+  const oobCode = (searchParams.get('oobCode') ?? '').trim();
+  const mode = (searchParams.get('mode') ?? '').trim();
+  const legacyToken = (searchParams.get('token') ?? '').trim();
 
-  // Prevent React 19 StrictMode double-mount from submitting a single-use token twice
-  const attemptedTokenRef = useRef<string | null>(null);
+  const {
+    authMode,
+    firebaseUser,
+    isAuthenticated,
+    refreshUser,
+    resendFirebaseVerification,
+    retryProfileSync,
+  } = useAuth();
 
-  const [status, setStatus] = useState<
-    'idle' | 'verifying' | 'success' | 'error'
-  >(token ? 'verifying' : 'idle');
+  const attemptedKeyRef = useRef<string | null>(null);
+
+  const hasAction = Boolean(oobCode && (!mode || mode === 'verifyEmail')) || Boolean(legacyToken);
+  const [status, setStatus] = useState<'idle' | 'verifying' | 'success' | 'error'>(
+    hasAction ? 'verifying' : 'idle'
+  );
   const [verifyMessage, setVerifyMessage] = useState<string>('');
-
   const [resending, setResending] = useState(false);
+  const [cooldownSec, setCooldownSec] = useState(0);
   const [resendFeedback, setResendFeedback] = useState<{
     variant: 'success' | 'warning' | 'error';
     message: string;
   } | null>(null);
 
   useEffect(() => {
-    if (!token) {
-      setStatus('idle');
-      return;
-    }
-    if (attemptedTokenRef.current === token) {
-      return;
-    }
-    attemptedTokenRef.current = token;
+    if (cooldownSec <= 0) return;
+    const timer = window.setTimeout(() => setCooldownSec((s) => s - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldownSec]);
 
-    let active = true;
-    setStatus('verifying');
-    setVerifyMessage('');
+  useEffect(() => {
+    if (oobCode && (!mode || mode === 'verifyEmail')) {
+      const key = `fb:${oobCode}`;
+      if (attemptedKeyRef.current === key) return;
+      attemptedKeyRef.current = key;
 
-    verifyEmailToken(token)
-      .then(async (res) => {
-        if (!active) return;
-        setStatus('success');
-        setVerifyMessage(
-          res.message || 'Your email address has been verified.'
-        );
-        if (isAuthenticated) {
-          await refreshUser().catch(() => null);
-        }
-      })
-      .catch((err) => {
-        if (!active) return;
+      if (!firebaseAuth) {
         setStatus('error');
-        setVerifyMessage(
-          err instanceof ApiError
-            ? err.message
-            : 'Unable to verify this email link. It may have expired or already been used.'
-        );
-      });
+        setVerifyMessage('Firebase Authentication is not configured.');
+        return;
+      }
 
-    return () => {
-      active = false;
-    };
-  }, [token, isAuthenticated, refreshUser]);
+      let active = true;
+      setStatus('verifying');
+      applyActionCode(firebaseAuth, oobCode)
+        .then(async () => {
+          if (!active) return;
+          if (firebaseAuth?.currentUser) {
+            await retryProfileSync({ forceRefreshToken: true });
+          }
+          setStatus('success');
+          setVerifyMessage(
+            firebaseAuth?.currentUser
+              ? 'Your email has been verified and your GameVerseX profile is ready.'
+              : 'Your email has been verified. Please sign in to continue.'
+          );
+        })
+        .catch((err) => {
+          if (!active) return;
+          setStatus('error');
+          setVerifyMessage(formatFirebaseAuthError(err));
+        });
+
+      return () => {
+        active = false;
+      };
+    }
+
+    if (legacyToken) {
+      const key = `legacy:${legacyToken}`;
+      if (attemptedKeyRef.current === key) return;
+      attemptedKeyRef.current = key;
+
+      let active = true;
+      setStatus('verifying');
+      verifyEmailToken(legacyToken)
+        .then(async (res) => {
+          if (!active) return;
+          setStatus('success');
+          setVerifyMessage(res.message || 'Your email address has been verified.');
+          if (isAuthenticated) {
+            await refreshUser().catch(() => null);
+          }
+        })
+        .catch((err) => {
+          if (!active) return;
+          setStatus('error');
+          setVerifyMessage(
+            err instanceof ApiError
+              ? err.message
+              : 'Unable to verify this email link. It may have expired or already been used.'
+          );
+        });
+
+      return () => {
+        active = false;
+      };
+    }
+
+    setStatus('idle');
+  }, [oobCode, mode, legacyToken, isAuthenticated, refreshUser, retryProfileSync]);
 
   const handleResend = async () => {
-    if (resending) return;
+    if (resending || cooldownSec > 0) return;
     setResending(true);
     setResendFeedback(null);
 
     try {
-      const res = await resendVerificationEmail();
-      if (res.delivered) {
+      if (authMode === 'firebase' || firebaseUser) {
+        await resendFirebaseVerification();
+        setCooldownSec(45);
         setResendFeedback({
           variant: 'success',
           message:
-            res.message ||
             'A new verification email has been sent. Please check your inbox and spam folder.',
         });
-      } else if (!res.configured) {
-        setResendFeedback({
-          variant: 'warning',
-          message:
-            'Email delivery is currently unavailable on the server. Please try again once email service is configured.',
-        });
       } else {
-        setResendFeedback({
-          variant: 'error',
-          message:
-            res.message ||
-            'Could not deliver the verification email right now. Please try again later.',
-        });
+        const res = await resendVerificationEmail();
+        setCooldownSec(45);
+        if (res.delivered) {
+          setResendFeedback({
+            variant: 'success',
+            message:
+              res.message ||
+              'A new verification email has been sent. Please check your inbox and spam folder.',
+          });
+        } else if (!res.configured) {
+          setResendFeedback({
+            variant: 'warning',
+            message:
+              'Email delivery is currently unavailable on the server. Please try again later.',
+          });
+        } else {
+          setResendFeedback({
+            variant: 'error',
+            message:
+              res.message ||
+              'Could not deliver the verification email right now.',
+          });
+        }
       }
     } catch (err) {
       setResendFeedback({
         variant: 'error',
-        message:
-          err instanceof ApiError
-            ? err.message
-            : 'Unable to resend verification email right now.',
+        message: formatFirebaseAuthError(err),
       });
     } finally {
       setResending(false);
@@ -123,10 +181,10 @@ export const VerifyEmailPage: React.FC = () => {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#101216] p-4 text-xs text-gray-200"
+            className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#050507] p-4 text-xs text-gray-200"
           >
             <Loader2
-              className="h-4 w-4 animate-spin text-[#18a0fb]"
+              className="h-4 w-4 animate-spin text-white"
               aria-hidden="true"
             />
             <span>Verifying your email address...</span>
@@ -139,13 +197,13 @@ export const VerifyEmailPage: React.FC = () => {
             <div className="flex flex-wrap gap-2.5">
               <Link
                 to={isAuthenticated ? '/profile' : '/signin'}
-                className="rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+                className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
               >
                 {isAuthenticated ? 'Go to Profile' : 'Sign In'}
               </Link>
               <Link
                 to="/"
-                className="rounded-lg border border-white/15 bg-[#101216] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+                className="rounded-lg border border-white/15 bg-[#050507] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white"
               >
                 Home
               </Link>
@@ -159,7 +217,7 @@ export const VerifyEmailPage: React.FC = () => {
 
         {status === 'idle' && (
           <AuthAlert variant="warning">
-            No verification token was provided in this link. Open the
+            No verification code was provided in this link. Open the
             verification link from your email or request a new one below.
           </AuthAlert>
         )}
@@ -172,12 +230,12 @@ export const VerifyEmailPage: React.FC = () => {
 
         {(status === 'error' || status === 'idle') && (
           <div className="flex flex-wrap items-center gap-2.5">
-            {isAuthenticated ? (
+            {isAuthenticated || firebaseUser ? (
               <button
                 type="button"
-                disabled={resending}
+                disabled={resending || cooldownSec > 0}
                 onClick={() => void handleResend()}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {resending && (
                   <Loader2
@@ -186,20 +244,24 @@ export const VerifyEmailPage: React.FC = () => {
                   />
                 )}
                 <span>
-                  {resending ? 'Sending...' : 'Resend Verification Email'}
+                  {resending
+                    ? 'Sending...'
+                    : cooldownSec > 0
+                      ? `Resend in ${cooldownSec}s`
+                      : 'Resend Verification Email'}
                 </span>
               </button>
             ) : (
               <Link
                 to="/signin"
-                className="rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+                className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
               >
                 Sign In to Resend
               </Link>
             )}
             <Link
               to="/"
-              className="rounded-lg border border-white/15 bg-[#101216] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+              className="rounded-lg border border-white/15 bg-[#050507] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white"
             >
               Back to Home
             </Link>

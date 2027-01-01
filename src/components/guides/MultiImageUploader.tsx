@@ -91,7 +91,7 @@ export const MultiImageUploader: React.FC<MultiImageUploaderProps> = ({
           {images.map((url, idx) => (
             <div
               key={`${url}-${idx}`}
-              className="group relative overflow-hidden rounded-lg border border-white/10 bg-[#0d0f12]"
+              className="group relative overflow-hidden rounded-lg border border-white/10 bg-black"
             >
               <img
                 src={resolveMediaUrl(url)}
@@ -118,16 +118,16 @@ export const MultiImageUploader: React.FC<MultiImageUploaderProps> = ({
       {(maxImages === 1 || images.length < maxImages) && (
         <label
           htmlFor={inputId}
-          className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-[#101216] px-4 py-3 text-xs font-medium text-gray-300 transition hover:border-[#18a0fb]/70 hover:bg-[#141923]"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-[#050507] px-4 py-3 text-xs font-medium text-gray-300 transition hover:border-white/45 hover:bg-[#141923]"
         >
           {uploading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin text-[#38bdf8]" />
+              <Loader2 className="h-4 w-4 animate-spin text-white" />
               <span>Uploading...</span>
             </>
           ) : (
             <>
-              <ImagePlus className="h-4 w-4 text-[#38bdf8]" />
+              <ImagePlus className="h-4 w-4 text-white" />
               <span>
                 {maxImages === 1
                   ? images.length > 0

@@ -252,11 +252,11 @@ export function DiscoveryCatalogue({
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <h2
             id="discovery-results-heading"
-            className="font-display text-xl font-semibold text-[#F1F5F9]"
+            className="font-display text-xl font-semibold text-white"
           >
             {query ? `Results for “${query}”` : heading}
           </h2>
-          <p className="text-xs text-[#6E768E] tabular-nums">
+          <p className="text-xs text-[#767676] tabular-nums">
             {isLoading
               ? 'Loading games…'
               : error
@@ -268,7 +268,7 @@ export function DiscoveryCatalogue({
         </div>
 
         {filterNotice && !isLoading && !error ? (
-          <p className="rounded-lg border border-[#222634] bg-[#11131A] px-4 py-3 text-xs leading-relaxed text-[#8B93A9]">
+          <p className="rounded-lg border border-white/12 bg-[#0a0a0a] px-4 py-3 text-xs leading-relaxed text-[#9a9a9a]">
             {filterNotice}
           </p>
         ) : null}
@@ -287,13 +287,13 @@ export function DiscoveryCatalogue({
             onRetry={() => setRetryCounter((count) => count + 1)}
           />
         ) : games.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#31374A] bg-[#11131A]/60 px-6 py-14 text-center">
-            <h3 className="font-display text-lg font-medium text-[#F1F5F9]">
+          <div className="rounded-xl border border-dashed border-white/12 bg-[#0a0a0a]/60 px-6 py-14 text-center">
+            <h3 className="font-display text-lg font-medium text-white">
               {page > 1
                 ? `No matching games on page ${page}`
                 : 'No matching games found'}
             </h3>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#8B93A9]">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#9a9a9a]">
               {page > 1
                 ? 'This page exceeds the available results for your current filters. Go back to the first page while keeping your search and filters.'
                 : 'Try adjusting your search query, lowering the RAWG user rating or Metacritic filter, or selecting a broader genre or platform.'}
@@ -303,7 +303,7 @@ export function DiscoveryCatalogue({
                 <button
                   type="button"
                   onClick={() => handlePageChange(1)}
-                  className="inline-flex h-10 items-center justify-center rounded-lg bg-[#3B82F6] px-4 text-sm font-medium text-white gv-transition hover:bg-[#2563EB] cursor-pointer"
+                  className="inline-flex h-10 items-center justify-center rounded-lg bg-white px-4 text-sm font-medium text-black gv-transition hover:bg-[#e5e5e5] cursor-pointer"
                 >
                   Return to page 1
                 </button>
@@ -311,7 +311,7 @@ export function DiscoveryCatalogue({
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#222634] bg-[#161923] px-4 text-sm font-medium text-[#F1F5F9] gv-transition hover:border-[#31374A] cursor-pointer"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-white/12 bg-[#0a0a0a] px-4 text-sm font-medium text-white gv-transition hover:border-white/30 cursor-pointer"
               >
                 Reset all filters
               </button>

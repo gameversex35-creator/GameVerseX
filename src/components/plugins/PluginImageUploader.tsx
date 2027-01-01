@@ -141,18 +141,18 @@ export const PluginImageUploader: React.FC<PluginImageUploaderProps> = ({
           />
           <label
             htmlFor={inputId}
-            className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-white/20 bg-[#101216] px-3.5 py-2 text-xs font-medium text-gray-300 transition hover:border-[#18a0fb] hover:text-white ${
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-white/20 bg-[#050507] px-3.5 py-2 text-xs font-medium text-gray-300 transition hover:border-white/55 hover:text-white ${
               disabled || uploading ? 'pointer-events-none opacity-60' : ''
             }`}
           >
             {uploading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin text-[#18a0fb]" />
+                <Loader2 className="h-4 w-4 animate-spin text-white" />
                 <span>Uploading...</span>
               </>
             ) : (
               <>
-                <ImagePlus className="h-4 w-4 text-[#38bdf8]" />
+                <ImagePlus className="h-4 w-4 text-white" />
                 <span>
                   {isSingle && images.length > 0
                     ? 'Replace Image'

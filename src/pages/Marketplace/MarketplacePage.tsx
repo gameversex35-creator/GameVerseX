@@ -44,7 +44,7 @@ export const MarketplacePage: React.FC = () => {
           </h2>
           <button
             type="button"
-            className="text-[11px] font-semibold text-[#18a0fb] hover:text-[#35b2ff]"
+            className="text-[11px] font-semibold text-white hover:text-white"
           >
             Manage
           </button>
@@ -54,7 +54,7 @@ export const MarketplacePage: React.FC = () => {
           {marketplaceCartPreview.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#191d24] p-2.5"
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#111318] p-2.5"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <GameArtwork
@@ -84,7 +84,7 @@ export const MarketplacePage: React.FC = () => {
 
         <button
           type="button"
-          className="mt-3 w-full rounded-lg bg-[#18a0fb] py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff]"
+          className="mt-3 w-full rounded-lg bg-white py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5]"
         >
           Proceed to Checkout
         </button>
@@ -149,7 +149,7 @@ export const MarketplacePage: React.FC = () => {
                     onClick={() => setActiveTab(tab)}
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                       active
-                        ? 'bg-[#18a0fb] text-white'
+                        ? 'bg-white text-black'
                         : 'border border-white/10 bg-[#171a20] text-gray-300 hover:bg-white/8'
                     }`}
                   >
@@ -244,7 +244,7 @@ export const MarketplacePage: React.FC = () => {
                         <span
                           className={`h-3.5 w-3.5 rounded-full border ${
                             selected
-                              ? 'border-[#18a0fb] bg-[#18a0fb]/25 ring-2 ring-[#18a0fb]/40'
+                              ? 'border-white/55 bg-white/16 ring-2 ring-white/40'
                               : 'border-white/25'
                           }`}
                         />
@@ -279,7 +279,7 @@ export const MarketplacePage: React.FC = () => {
               </h2>
               <button
                 type="button"
-                className="text-xs font-semibold text-[#18a0fb] hover:text-[#35b2ff]"
+                className="text-xs font-semibold text-white hover:text-white"
               >
                 See all
               </button>

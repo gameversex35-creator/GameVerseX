@@ -15,7 +15,7 @@ export class ApiError extends Error {
   }
 }
 
-type AccessTokenProvider = () => string | null;
+type AccessTokenProvider = () => Promise<string | null> | string | null;
 type RefreshSessionHandler = () => Promise<string | null>;
 
 let accessTokenProvider: AccessTokenProvider | null = null;
@@ -57,7 +57,9 @@ async function performFetch(
   const token =
     overrideToken !== undefined
       ? overrideToken
-      : accessTokenProvider?.() ?? null;
+      : headers.has('Authorization')
+        ? null
+        : await accessTokenProvider?.() ?? null;
 
   if (token && !headers.has('Authorization')) {
     headers.set('Authorization', `Bearer ${token}`);
@@ -76,14 +78,16 @@ export async function apiRequest<T>(
 ): Promise<T> {
   let response = await performFetch(path, init);
 
-  // If access token expired, attempt one silent refresh via HttpOnly cookie
+  // Retry at most once on 401 using the active auth mode's refresh handler
+  // (Firebase forces ID token refresh; legacy refreshes via HttpOnly cookie)
   if (
     response.status === 401 &&
     !init?.skipAuthRefresh &&
     refreshSessionHandler &&
     !path.startsWith('/auth/login') &&
     !path.startsWith('/auth/register') &&
-    !path.startsWith('/auth/refresh')
+    !path.startsWith('/auth/refresh') &&
+    !path.startsWith('/auth/sync')
   ) {
     const refreshedToken = await refreshSessionHandler();
     if (refreshedToken) {

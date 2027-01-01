@@ -35,9 +35,9 @@ export function DiscoveryPagination({
   return (
     <nav
       aria-label="Catalogue pagination"
-      className="flex flex-col gap-4 border-t border-[#222634] pt-6 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-4 border-t border-white/12 pt-6 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p className="text-xs text-[#8B93A9] tabular-nums">
+      <p className="text-xs text-[#9a9a9a] tabular-nums">
         {itemCount === 0
           ? `Page ${page} contains no matching games`
           : totalIsExact
@@ -50,13 +50,13 @@ export function DiscoveryPagination({
           type="button"
           onClick={() => onPageChange(Math.max(1, page - 1))}
           disabled={disabled || !hasPreviousPage}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#222634] bg-[#11131A] px-3.5 text-sm font-medium text-[#F1F5F9] whitespace-nowrap shrink-0 gv-transition hover:border-[#31374A] hover:bg-[#161923] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/12 bg-[#0a0a0a] px-3.5 text-sm font-medium text-white whitespace-nowrap shrink-0 gv-transition hover:border-white/30 hover:bg-[#111318] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span>Previous</span>
         </button>
 
-        <span className="px-3 text-sm text-[#A1A8BC] tabular-nums whitespace-nowrap">
+        <span className="px-3 text-sm text-[#b8b8b8] tabular-nums whitespace-nowrap">
           {totalIsExact ? `Page ${page} of ${totalPages}` : `Page ${page}`}
         </span>
 
@@ -64,7 +64,7 @@ export function DiscoveryPagination({
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={disabled || !hasNextPage}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#222634] bg-[#11131A] px-3.5 text-sm font-medium text-[#F1F5F9] whitespace-nowrap shrink-0 gv-transition hover:border-[#31374A] hover:bg-[#161923] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/12 bg-[#0a0a0a] px-3.5 text-sm font-medium text-white whitespace-nowrap shrink-0 gv-transition hover:border-white/30 hover:bg-[#111318] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
         >
           <span>Next</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

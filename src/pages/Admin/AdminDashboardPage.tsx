@@ -140,7 +140,7 @@ export const AdminDashboardPage: React.FC = () => {
       label: 'Total Users',
       value: overview?.totalUsers ?? 0,
       icon: Users,
-      tone: 'text-[#38bdf8]',
+      tone: 'text-white',
     },
     {
       label: 'Total Guides',
@@ -174,7 +174,7 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18a0fb]/15 text-[#38bdf8]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/12 text-white">
               <Shield className="h-5 w-5" />
             </span>
             <div>
@@ -215,7 +215,7 @@ export const AdminDashboardPage: React.FC = () => {
             onClick={() => setActiveTab('dashboard')}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${
               activeTab === 'dashboard'
-                ? 'border-[#18a0fb] bg-[#18a0fb]/15 text-white'
+                ? 'border-white/55 bg-white/12 text-white'
                 : 'border-white/10 bg-[#171a20] text-gray-300 hover:bg-white/8 hover:text-white'
             }`}
           >
@@ -230,7 +230,7 @@ export const AdminDashboardPage: React.FC = () => {
             onClick={() => setActiveTab('plugins')}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${
               activeTab === 'plugins'
-                ? 'border-[#18a0fb] bg-[#18a0fb]/15 text-white'
+                ? 'border-white/55 bg-white/12 text-white'
                 : 'border-white/10 bg-[#171a20] text-gray-300 hover:bg-white/8 hover:text-white'
             }`}
           >
@@ -291,7 +291,7 @@ export const AdminDashboardPage: React.FC = () => {
               return (
                 <div
                   key={card.label}
-                  className="rounded-xl border border-white/8 bg-[#161920] p-3.5"
+                  className="rounded-xl border border-white/8 bg-[#0a0a0a] p-3.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-medium text-gray-400">
@@ -311,7 +311,7 @@ export const AdminDashboardPage: React.FC = () => {
         {/* 2. Guide Management Section */}
         <section
           aria-labelledby="admin-guides-heading"
-          className="rounded-2xl border border-white/8 bg-[#161920] p-4 sm:p-5"
+          className="rounded-2xl border border-white/8 bg-[#0a0a0a] p-4 sm:p-5"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -336,8 +336,8 @@ export const AdminDashboardPage: React.FC = () => {
                     onClick={() => setGuideStatus(status)}
                     className={`rounded-full px-3 py-1 text-xs font-semibold capitalize transition ${
                       guideStatus === status
-                        ? 'bg-[#18a0fb] text-white'
-                        : 'border border-white/10 bg-[#101216] text-gray-300 hover:bg-white/8'
+                        ? 'bg-white text-black'
+                        : 'border border-white/10 bg-[#050507] text-gray-300 hover:bg-white/8'
                     }`}
                   >
                     {status}
@@ -354,25 +354,25 @@ export const AdminDashboardPage: React.FC = () => {
               value={guideSearch}
               onChange={(e) => setGuideSearch(e.target.value)}
               placeholder="Filter map guides by title or description..."
-              className="w-full rounded-lg border border-white/10 bg-[#101216] py-1.5 pl-8 pr-3 text-xs text-gray-200 placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+              className="w-full rounded-lg border border-white/10 bg-[#050507] py-1.5 pl-8 pr-3 text-xs text-gray-200 placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
             />
           </div>
 
           <div className="mt-4 flex flex-col gap-3">
             {loading ? (
               <div className="flex items-center gap-2 py-6 text-xs text-gray-400">
-                <Loader2 className="h-4 w-4 animate-spin text-[#18a0fb]" />
+                <Loader2 className="h-4 w-4 animate-spin text-white" />
                 <span>Loading map guide submissions...</span>
               </div>
             ) : guides.length === 0 ? (
-              <div className="rounded-xl border border-white/8 bg-[#101216] p-6 text-center text-xs text-gray-400">
+              <div className="rounded-xl border border-white/8 bg-[#050507] p-6 text-center text-xs text-gray-400">
                 No {guideStatus === 'all' ? '' : guideStatus} map guides found.
               </div>
             ) : (
               guides.map((guide) => (
                 <article
                   key={guide._id}
-                  className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[#101216] p-3.5 lg:flex-row lg:items-center lg:justify-between"
+                  className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[#050507] p-3.5 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start">
                     <img
@@ -393,7 +393,7 @@ export const AdminDashboardPage: React.FC = () => {
                         >
                           {guide.status}
                         </span>
-                        <span className="text-[11px] font-medium text-[#38bdf8]">
+                        <span className="text-[11px] font-medium text-white">
                           {guide.game?.name ?? 'Unknown Game'}
                         </span>
                         <span className="text-[11px] text-gray-500">
@@ -425,7 +425,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setPreviewGuide(guide)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#191d24] px-3 py-1.5 text-xs font-medium text-gray-200 transition hover:bg-white/10"
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#111318] px-3 py-1.5 text-xs font-medium text-gray-200 transition hover:bg-white/10"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>Preview</span>
@@ -466,7 +466,7 @@ export const AdminDashboardPage: React.FC = () => {
         {/* 3. User Management Section */}
         <section
           aria-labelledby="admin-users-heading"
-          className="rounded-2xl border border-white/8 bg-[#161920] p-4 sm:p-5"
+          className="rounded-2xl border border-white/8 bg-[#0a0a0a] p-4 sm:p-5"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -489,7 +489,7 @@ export const AdminDashboardPage: React.FC = () => {
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
                 placeholder="Search users by name or email..."
-                className="w-full rounded-lg border border-white/10 bg-[#101216] py-1.5 pl-8 pr-3 text-xs text-gray-200 placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#050507] py-1.5 pl-8 pr-3 text-xs text-gray-200 placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
               />
             </div>
           </div>
@@ -530,7 +530,7 @@ export const AdminDashboardPage: React.FC = () => {
                             e.target.value as UserRole
                           )
                         }
-                        className="rounded-lg border border-white/15 bg-[#101216] px-2.5 py-1.5 text-xs font-medium text-white focus:border-[#18a0fb] focus:outline-none disabled:opacity-50"
+                        className="rounded-lg border border-white/15 bg-[#050507] px-2.5 py-1.5 text-xs font-medium text-white focus:border-white/55 focus:outline-none disabled:opacity-50"
                       >
                         {USER_ROLE_OPTIONS.map((roleOpt) => (
                           <option key={roleOpt} value={roleOpt}>
@@ -557,10 +557,10 @@ export const AdminDashboardPage: React.FC = () => {
           aria-modal="true"
           aria-labelledby="preview-guide-title"
         >
-          <div className="gvx-scrollbar max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#161920] p-5 shadow-2xl">
+          <div className="gvx-scrollbar max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#0a0a0a] p-5 shadow-2xl">
             <div className="flex items-start justify-between gap-3 border-b border-white/8 pb-3">
               <div>
-                <span className="text-[11px] font-semibold text-[#38bdf8]">
+                <span className="text-[11px] font-semibold text-white">
                   {previewGuide.game?.name ?? 'Unknown Game'}
                 </span>
                 <h3
@@ -584,7 +584,7 @@ export const AdminDashboardPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#0d0f12]">
+            <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-black">
               <img
                 src={resolveMediaUrl(previewGuide.image)}
                 alt={previewGuide.title}

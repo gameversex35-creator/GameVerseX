@@ -82,7 +82,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               onClick={onCloseMobile}
               className={({ isActive }) => {
                 if (isActive && !isHome) {
-                  return 'flex items-center gap-3 rounded-lg bg-[#18a0fb] px-3 py-2.5 text-[13px] font-semibold text-white shadow-xs transition';
+                  return 'flex items-center gap-3 rounded-lg bg-white px-3 py-2.5 text-[13px] font-semibold text-black shadow-xs transition';
                 }
                 if (isActive && isHome) {
                   return 'flex items-center gap-3 rounded-lg bg-[#1c2128] px-3 py-2.5 text-[13px] font-semibold text-white border border-white/10 transition';
@@ -95,9 +95,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             </NavLink>
 
             {showGuideSubmenu && (
-              <div className="my-1 rounded-xl border border-white/8 bg-[#13161c] p-2.5">
-                <div className="mb-1.5 flex items-center gap-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#38bdf8] uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" />
+              <div className="my-1 rounded-xl border border-white/8 bg-[#0a0a0a] p-2.5">
+                <div className="mb-1.5 flex items-center gap-1.5 px-1.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   <span>GAME GUIDE HUB</span>
                 </div>
                 <div className="flex flex-col gap-0.5 pl-2">
@@ -125,9 +125,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               </div>
             )}
             {showDiscoverySubmenu && (
-              <div className="my-1 rounded-xl border border-white/8 bg-[#13161c] p-2.5">
-                <div className="mb-1.5 flex items-center gap-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#38bdf8] uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" />
+              <div className="my-1 rounded-xl border border-white/8 bg-[#0a0a0a] p-2.5">
+                <div className="mb-1.5 flex items-center gap-1.5 px-1.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   <span>GAME DISCOVERY</span>
                 </div>
                 <div className="flex flex-col gap-0.5 pl-2">
@@ -163,7 +163,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   return (
     <>
       {/* Desktop persistent left sidebar */}
-      <aside className="hidden lg:flex lg:w-[215px] lg:shrink-0 lg:flex-col lg:border-r lg:border-white/8 lg:bg-[#0d0f12]">
+      <aside className="hidden lg:flex lg:w-[215px] lg:shrink-0 lg:flex-col lg:border-r lg:border-white/8 lg:bg-black">
         <div className="sticky top-14 pt-2">{navContent}</div>
       </aside>
 
@@ -175,7 +175,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-white/10 bg-[#0d0f12]">
+          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-white/10 bg-black">
             <div className="flex h-14 items-center justify-between border-b border-white/8 px-4">
               <span className="text-sm font-bold tracking-wide text-white uppercase">
                 GAMEVERSEX

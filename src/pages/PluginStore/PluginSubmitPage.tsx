@@ -186,7 +186,7 @@ export const PluginSubmitPage: React.FC = () => {
     return (
       <AppShell>
         <div className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-gray-400">
-          <Loader2 className="h-5 w-5 animate-spin text-[#18a0fb]" />
+          <Loader2 className="h-5 w-5 animate-spin text-white" />
           <span>Loading plugin submission form...</span>
         </div>
       </AppShell>
@@ -230,7 +230,7 @@ export const PluginSubmitPage: React.FC = () => {
         )}
 
         {submittedPlugin ? (
-          <div className="flex flex-col items-start gap-4 rounded-2xl border border-emerald-500/30 bg-[#161920] p-6">
+          <div className="flex flex-col items-start gap-4 rounded-2xl border border-emerald-500/30 bg-[#0a0a0a] p-6">
             <div className="flex items-center gap-2.5 text-emerald-300">
               <CheckCircle2 className="h-6 w-6" />
               <h2 className="text-base font-bold text-white">
@@ -250,7 +250,7 @@ export const PluginSubmitPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 to="/plugins/my-submissions"
-                className="rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#35b2ff]"
+                className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-[#e5e5e5]"
               >
                 View My Submissions
               </Link>
@@ -273,7 +273,7 @@ export const PluginSubmitPage: React.FC = () => {
         ) : (
           <form
             onSubmit={(e) => void handleSubmit(e)}
-            className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#161920] p-5 sm:p-6"
+            className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 sm:p-6"
           >
             {error && (
               <div
@@ -300,7 +300,7 @@ export const PluginSubmitPage: React.FC = () => {
                   onChange={(e) => setName(e.target.value)}
                   maxLength={120}
                   placeholder="e.g., FramePace Optimizer"
-                  className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                   required
                 />
               </div>
@@ -316,7 +316,7 @@ export const PluginSubmitPage: React.FC = () => {
                   id="plugin-category"
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white focus:border-[#18a0fb] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white focus:border-white/55 focus:outline-none"
                   required
                 >
                   <option value="">Select a category</option>
@@ -342,7 +342,7 @@ export const PluginSubmitPage: React.FC = () => {
                   onChange={(e) => setVersion(e.target.value)}
                   maxLength={32}
                   placeholder="e.g., 1.0.0"
-                  className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                   required
                 />
               </div>
@@ -362,7 +362,7 @@ export const PluginSubmitPage: React.FC = () => {
                 onChange={(e) => setShortDescription(e.target.value)}
                 maxLength={280}
                 placeholder="One-line summary shown on plugin cards (10–280 characters)"
-                className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 required
               />
               <p className="mt-1 text-[11px] text-gray-500">
@@ -383,7 +383,7 @@ export const PluginSubmitPage: React.FC = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Explain features, installation instructions, compatibility, and changelog details..."
-                className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] leading-relaxed text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] leading-relaxed text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 required
               />
             </div>
@@ -401,7 +401,7 @@ export const PluginSubmitPage: React.FC = () => {
                 value={downloadUrl}
                 onChange={(e) => setDownloadUrl(e.target.value)}
                 placeholder="https://example.com/releases/my-plugin-v1.0.0.zip"
-                className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs sm:text-[13px] text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
                 required
               />
               <p className="mt-1 text-[11px] text-gray-500">
@@ -458,7 +458,7 @@ export const PluginSubmitPage: React.FC = () => {
                 value={systemRequirements}
                 onChange={(e) => setSystemRequirements(e.target.value)}
                 placeholder="e.g., Windows 10/11 64-bit, 8 GB RAM, .NET 8 Runtime..."
-                className="w-full rounded-lg border border-white/10 bg-[#101216] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#18a0fb] focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#050507] px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-white/55 focus:outline-none"
               />
             </div>
 
@@ -472,7 +472,7 @@ export const PluginSubmitPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#18a0fb] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] disabled:opacity-60"
               >
                 {submitting ? (
                   <>

@@ -26,7 +26,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         >
           <div className="flex items-center gap-2.5 text-xs text-gray-300">
             <Loader2
-              className="h-4 w-4 animate-spin text-[#18a0fb]"
+              className="h-4 w-4 animate-spin text-white"
               aria-hidden="true"
             />
             <span>Verifying session...</span>
@@ -45,7 +45,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       <AppShell>
         <div
           role="alert"
-          className="mx-auto my-8 flex max-w-md flex-col items-center justify-center rounded-2xl border border-rose-500/25 bg-[#161920] p-8 text-center shadow-xl"
+          className="mx-auto my-8 flex max-w-md flex-col items-center justify-center rounded-2xl border border-rose-500/25 bg-[#0a0a0a] p-8 text-center shadow-xl"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/12 text-rose-400">
             <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -60,14 +60,14 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#18a0fb] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#35b2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#e5e5e5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Return Home</span>
             </Link>
             <Link
               to="/profile"
-              className="rounded-lg border border-white/15 bg-[#101216] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18a0fb]"
+              className="rounded-lg border border-white/15 bg-[#050507] px-4 py-2 text-xs font-medium text-gray-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
               Go to Profile
             </Link>

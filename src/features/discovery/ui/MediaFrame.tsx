@@ -32,7 +32,7 @@ export function MediaFrame({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#11131A] ${aspectClassName} ${className}`}
+      className={`relative overflow-hidden bg-[#0a0a0a] ${aspectClassName} ${className}`}
     >
       {showImage ? (
         <img
@@ -49,8 +49,8 @@ export function MediaFrame({
           role="img"
           aria-label={alt}
         >
-          <Monitor className="h-7 w-7 text-[#6E768E]" strokeWidth={1.5} />
-          <span className="max-w-xs text-xs text-[#6E768E]">{alt}</span>
+          <Monitor className="h-7 w-7 text-[#767676]" strokeWidth={1.5} />
+          <span className="max-w-xs text-xs text-[#767676]">{alt}</span>
         </div>
       )}
 

@@ -24,9 +24,10 @@ async function startServer() {
   }
 
   const app = createApp();
-  const server = app.listen(env.port, () => {
+  const host = '0.0.0.0';
+  const server = app.listen(env.port, host, () => {
     console.log(
-      `[GameVerseX Website API] Listening on http://localhost:${env.port} (database: "${WEBSITE_DB_NAME}", health: /api/health)`
+      `[GameVerseX Website API] Listening on http://${host}:${env.port} (database: "${WEBSITE_DB_NAME}", health: /api/health)`
     );
   });
 

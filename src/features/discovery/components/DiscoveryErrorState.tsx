@@ -27,22 +27,22 @@ export function DiscoveryErrorState({ error, onRetry }: DiscoveryErrorStateProps
   return (
     <div
       role="alert"
-      className="rounded-xl border border-[#31374A] bg-[#11131A] px-6 py-12 text-center sm:px-10"
+      className="rounded-xl border border-white/12 bg-[#0a0a0a] px-6 py-12 text-center sm:px-10"
     >
-      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#60A5FA]">
+      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-white/28 bg-white/8 text-white">
         <AlertCircle className="h-5 w-5" aria-hidden="true" />
       </div>
 
-      <h3 className="mt-4 font-display text-xl font-semibold text-[#F1F5F9]">
+      <h3 className="mt-4 font-display text-xl font-semibold text-white">
         {title}
       </h3>
-      <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#A1A8BC]">
+      <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#b8b8b8]">
         {message}
       </p>
 
       {isNotConfigured ? (
-        <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-[#6E768E]">
-          Add <span className="font-mono text-[#A1A8BC]">RAWG_API_KEY</span> in your server environment secrets and restart or retry. No fake game titles or mock ratings are shown.
+        <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-[#767676]">
+          Add <span className="font-mono text-[#b8b8b8]">RAWG_API_KEY</span> in your server environment secrets and restart or retry. No fake game titles or mock ratings are shown.
         </p>
       ) : null}
 
@@ -50,7 +50,7 @@ export function DiscoveryErrorState({ error, onRetry }: DiscoveryErrorStateProps
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#3B82F6] px-5 text-sm font-medium text-white whitespace-nowrap shrink-0 gv-transition hover:bg-[#2563EB] cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-black whitespace-nowrap shrink-0 gv-transition hover:bg-[#e5e5e5] cursor-pointer"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
           <span>Retry connection</span>

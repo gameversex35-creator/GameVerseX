@@ -18,22 +18,23 @@ export const HomePluginsSection: React.FC<HomePluginsSectionProps> = ({
   onRetry,
 }) => {
   return (
-    <section aria-labelledby="home-plugins-heading" className="space-y-3">
+    <section aria-labelledby="home-plugins-heading" className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2
             id="home-plugins-heading"
-            className="text-base sm:text-lg font-bold text-white"
+            className="text-lg font-medium tracking-[-0.03em] text-white sm:text-xl"
           >
-            Featured Plugins &amp; Gaming Tools
+            Featured Plugins &amp;{' '}
+            <em className="gvx-serif-em text-[1.08em]">Gaming Tools</em>
           </h2>
-          <p className="text-xs text-gray-400">
+          <p className="mt-0.5 text-xs text-[#9a9a9a]">
             Approved community plugins from the GameVerseX Website Store
           </p>
         </div>
         <Link
           to="/plugins"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#38bdf8] transition hover:text-[#5dc1ff]"
+          className="inline-flex items-center gap-1 text-xs font-medium text-[#d8d8d8] transition hover:text-white"
         >
           <span>Explore Plugin Store</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -45,7 +46,7 @@ export const HomePluginsSection: React.FC<HomePluginsSectionProps> = ({
           {Array.from({ length: 3 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-36 animate-pulse rounded-xl border border-white/8 bg-[#171a20]"
+              className="h-36 animate-pulse rounded-[14px] border border-white/10 bg-[#0a0a0a]"
             />
           ))}
         </div>
@@ -60,7 +61,7 @@ export const HomePluginsSection: React.FC<HomePluginsSectionProps> = ({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center gap-1.5 rounded-md border border-rose-400/30 bg-rose-500/15 px-3 py-1 font-semibold text-white hover:bg-rose-500/25"
+            className="inline-flex items-center gap-1.5 rounded-md border border-rose-400/30 bg-rose-500/15 px-3 py-1 font-medium text-white hover:bg-rose-500/25"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -69,9 +70,9 @@ export const HomePluginsSection: React.FC<HomePluginsSectionProps> = ({
       )}
 
       {!loading && !error && plugins.length === 0 && (
-        <div className="rounded-xl border border-white/8 bg-[#171a20] p-6 text-center text-xs text-gray-400">
+        <div className="gvx-card p-6 text-center text-xs text-[#9a9a9a]">
           No published plugins are available yet. Visit the{' '}
-          <Link to="/plugins" className="text-[#38bdf8] hover:underline">
+          <Link to="/plugins" className="text-white underline underline-offset-4">
             Plugin Store
           </Link>{' '}
           to submit or explore upcoming tools.

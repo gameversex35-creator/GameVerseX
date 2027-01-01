@@ -61,7 +61,7 @@ export const GameDiscoveryPage: React.FC = () => {
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#18a0fb]"
+                  className="h-full rounded-full bg-white"
                   style={{ width: `${metric.percent}%` }}
                 />
               </div>
@@ -133,7 +133,7 @@ export const GameDiscoveryPage: React.FC = () => {
                 aria-label={`Slide ${dot + 1}`}
                 className={`h-1.5 rounded-full transition-all ${
                   activeSlide === dot
-                    ? 'w-4 bg-[#18a0fb]'
+                    ? 'w-4 bg-white'
                     : 'w-1.5 bg-white/25 hover:bg-white/40'
                 }`}
               />

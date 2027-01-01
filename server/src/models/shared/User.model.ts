@@ -32,6 +32,12 @@ const userSchema = new Schema(
       trim: true,
       lowercase: true,
     },
+    firebaseUid: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
+    },
     passwordHash: {
       type: String,
       required: true,

@@ -29,7 +29,7 @@ export const ImageGalleryGrid: React.FC<ImageGalleryGridProps> = ({
             key={`${url}-${idx}`}
             type="button"
             onClick={() => setActiveImage(url)}
-            className="group overflow-hidden rounded-xl border border-white/10 bg-[#0d0f12] text-left transition hover:border-[#18a0fb]/60"
+            className="group overflow-hidden rounded-xl border border-white/10 bg-black text-left transition hover:border-white/45"
           >
             <img
               src={resolveMediaUrl(url)}
