@@ -10,7 +10,8 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-export const WEBSITE_DB_NAME = 'gameversex_website' as const;
+export const WEBSITE_DB_NAME =
+  (process.env.WEBSITE_DB_NAME ?? '').trim() || 'gameversex_website';
 
 const nodeEnv = process.env.NODE_ENV ?? 'development';
 const isProduction = nodeEnv === 'production';
